@@ -1,3 +1,4 @@
+src/knowledgebase.py
 .env
 .env.*
 config.json
