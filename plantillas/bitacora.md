@@ -36,7 +36,7 @@ Integrantes: Nabila, Agostina y Andrés. No se asignan responsabilidades inicial
 - **Próximos pasos y responsables**: 
 - **Temas tratados**: Se trata los dias y horarios disponibles de los integrantes del equipo
 - **Tareas realizadas**: 
-
+----------------------------------------------------------------------------------------------------------------------------
 - **Fecha y participantes**: 08/12/2026 - Nabila, Agostina y Andrés
 - **Propósito de la sesión**: Segundo encuentro, distribución de tareas
 - **Cambios realizados y evidencia asociada**: Commits del código inicial
