@@ -36,3 +36,18 @@ Integrantes: Nabila, Agostina y Andrés. No se asignan responsabilidades inicial
 - **Próximos pasos y responsables**: 
 - **Temas tratados**: Se trata los dias y horarios disponibles de los integrantes del equipo
 - **Tareas realizadas**: 
+
+- **Fecha y participantes**: 08/12/2026 - Nabila, Agostina y Andrés
+- **Propósito de la sesión**: Segundo encuentro, distribución de tareas
+- **Cambios realizados y evidencia asociada**: Commits del código inicial
+- **Decisiones y motivos**: Se decide distribuir las activiidades de la siguiente manera: 
+    - Agostina: worklfow de n8n y prompt de Gemini, Testing: andrés
+    - Andrés: Procesador Python y pruebas técnicas, Testing; Nabila
+    - Nabila: Resultado esperado de las consultas, casos propios, resgistro en docs y armadode la presentación, Testing: Agostina
+    - Todos Bitácora, diseño, integración, mejora y ensayo de la defensa, Testing: todos
+- **Dificultades y cómo se investigaron**: No se indentifican dificultades en esta reunión
+- **Uso de IA o ayuda externa y cómo se verificó**: Verifación de destibución de tareas en los dás propuestos
+- **Material generado que se corrigió o descartó y motivo**: Primeros objetos python y documentación de districución de tareas
+- **Próximos pasos y responsables**: Definidas en Desiciones y motivos
+- **Temas tratados**: Distribución del trabajo, disponibilidad horaria y metodología
+- **Tareas realizadas**:
