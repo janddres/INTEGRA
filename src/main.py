@@ -11,6 +11,7 @@ from reader import read_queries
 # Ruta de la carpeta de consultas
 BASE_DIR = Path(__file__).resolve().parent
 RUTA_CONSULTAS = BASE_DIR.parent / "inbox"
+RUTA_KNOWLEDGE = BASE_DIR.parent / "knowledge" /"knowledge_base.md"
 
 
 """ # Leer consultas
@@ -29,6 +30,9 @@ for query in queries:
 
 # Cargar las consultas disponibles
 queries = list(read_queries(RUTA_CONSULTAS))
+
+# Cargar la base de conocimiento
+knowledge = read_knowledge(RUTA_KNOWLEDGE)
 
 if not queries:
     print("No hay consultas disponibles para procesar.")
