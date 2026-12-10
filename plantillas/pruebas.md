@@ -22,7 +22,7 @@ Indiquen versión del modelo y n8n, fecha, comando, copia de datos y cómo repet
 | consulta_012 `cursos` | ¿Cuánto dura el curso? | | | | |
 | consulta_013 | ¿Cuál es la idea mínima para participar en el Centro Horizonte? | | | | |
 | consulta_014 | ¿Cuánto dura Herramientas Digitales y en qué modalidad se dicta? | | | | |
-| consulta_015 | | | | | |
+| consulta_015 | ¿Cuánto dura Seguridad Digital Cotidiana y a quién está dirigido? | | | | |
 | consulta_017 | | | | | |
 | consulta_018 | | | | | |
 | consulta_019 | | | | | |
