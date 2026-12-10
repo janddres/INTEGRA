@@ -8,7 +8,29 @@ Indiquen versión del modelo y n8n, fecha, comando, copia de datos y cómo repet
 
 | Caso o identificador | Entrada o condición | Comportamiento esperado antes de ejecutar | Resultado observado | Fuentes y evidencia | Conclusión y acción |
 |---|---|---|---|---|---|
-| Completar | | | | | |
+| consulta_001 `cursos`| ¿Necesito saber programar para inscribirme en Programación Inicial? | `Resolved` No, para el curso ¨Programación Inicial¨ no necesitas saber programar. | | Base de conocimientos `knowledge/knowledge_base.md` | |
+| consulta_002 `calendario` | ¿Qué días y a qué hora se dicta Programación Inicial en marzo de 2027? | | | | |
+| consulta_003 `inscripciones` | ¿Qué datos necesito para completar la inscripción? | | | | |
+| consulta_004 `cursos` | ¿Programación Inicial tiene costo? | | | | |
+| consulta_005 `certificaciones` | ¿Cómo consigo la constancia digital? | | | | |
+| consulta_006 `institucion` | ¿Cómo puedo contactar al área administrativa? | | | | |
+| consulta_007 `inscripciones` `calendario` | ¿Piden experiencia para Programación Inicial y cuál es su horario? | | | | |
+| consulta_008 `certificaciones` | ¿Programación Inicial es gratuito y entregan algún certificado? | | | | |
+| consulta_009 `institucion` `calendario` | Tengo 17 años. ¿Puedo inscribirme y planean ofrecer cursos presenciales en enero de 2027? | | | | |
+| consulta_010 `inscripciones` | ¿Cómo me inscribo y puedo pagar en cuotas? | | | | |
+| consulta_011 `calendario` | ¿Habrá cursos presenciales durante enero de 2027? | | | | |
+| consulta_012 `cursos` | ¿Cuánto dura el curso? | | | | |
+| consulta_013 | ¿Cuál es la idea mínima para participar en el Centro Horizonte? | | | | |
+| consulta_014 | | | | | |
+| consulta_015 | | | | | |
+| consulta_017 | | | | | |
+| consulta_018 | | | | | |
+| consulta_019 | | | | | |
+| consulta_020 | | | | | |
+| consulta_021 | | | | | |
+| consulta_022 | | | | | |
+| consulta_023 | | | | | |
+| consulta_024 | | | | | |****
 
 ## Comparación de una mejora
 
