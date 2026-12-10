@@ -9,6 +9,7 @@ from reader import read_queries
 # Ruta de la carpeta de consultas
 BASE_DIR = Path(__file__).resolve().parent
 RUTA_CONSULTAS = BASE_DIR.parent / "inbox"
+RUTA_KNOWLEDGE = BASE_DIR.parent / "knowledge" /"knowledge_base.md"
 
 
 # Leer consultas

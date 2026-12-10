@@ -29,11 +29,11 @@ Integrantes: Nabila, Agostina y Andrés. No se asignan responsabilidades inicial
 - **Fecha y participantes**: 01/12/2026 - Nabila, Agostina y Andrés
 - **Propósito de la sesión**: Primer encuentro y cooridación del trabajo inicial
 - **Cambios realizados y evidencia asociada**: No se ralizaron cambios en esta reunion
-- **Decisiones y motivos**: Se decide leer la documentación a fin de comprender el proyecto propuesto
-- **Dificultades y cómo se investigaron**: No se indentifican dificultades en esta reunión
+- **Decisiones y motivos**: Se decide leer la documentación a fin de comprender el proyecto propuesto. También no generar en principio mejoras, sino tener el proyecto básico funcionando y a partir de allí sí poder avanzar en este sentido.
+- **Dificultades y cómo se investigaron**: No se indentifican dificultades en esta reunión además de los lógcos de cierta incompatibilidad horaria.
 - **Uso de IA o ayuda externa y cómo se verificó**: No se utilizó IA en esta reunión
 - **Material generado que se corrigió o descartó y motivo**: Se creó el repositorio en Git, se asignaron los colaboradores.
-- **Próximos pasos y responsables**: 
+- **Próximos pasos y responsables**: Generar una división del trabajo.
 - **Temas tratados**: Se trata los dias y horarios disponibles de los integrantes del equipo
 - **Tareas realizadas**: 
 ----------------------------------------------------------------------------------------------------------------------------
@@ -46,8 +46,11 @@ Integrantes: Nabila, Agostina y Andrés. No se asignan responsabilidades inicial
     - Nabila: Resultado esperado de las consultas, casos propios, resgistro en docs y armadode la presentación, Testing: Agostina
     - Todos Bitácora, diseño, integración, mejora y ensayo de la defensa, Testing: todos
 - **Dificultades y cómo se investigaron**: No se indentifican dificultades en esta reunión
-- **Uso de IA o ayuda externa y cómo se verificó**: Verifación de destibución de tareas en los dás propuestos
-- **Material generado que se corrigió o descartó y motivo**: Primeros objetos python y documentación de districución de tareas
+- **Uso de IA o ayuda externa y cómo se verificó**: Verifación de destibución de tareas en los días propuestos
+- **Material generado que se corrigió o descartó y motivo**: Primeros objetos python y documentación de districución de tareas que se aceptó.
+ Opciones de los profesores para prosibles mejoras como Laya o Jeb, más importantes que recibir datos para procesar desde otro lugar como el correo electrónico. Esto último se descartó por el momento inicial en el que estamos.
 - **Próximos pasos y responsables**: Definidas en Desiciones y motivos
 - **Temas tratados**: Distribución del trabajo, disponibilidad horaria y metodología
-- **Tareas realizadas**:
+- **Tareas realizadas**: 
+
+después sigo, agostina
