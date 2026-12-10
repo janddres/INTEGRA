@@ -30,7 +30,8 @@ No registrar claves ni contraseñas.
 | consulta_013 – Pregunta poco clara | ¿Cuál es la idea mínima para participar en el Centro Horizonte? | `needs_review`. Solicitar una aclaración porque no se entiende qué requisito o condición desea consultar. | | `institucion`, `inscripciones` | |
 | consulta_014 – Respuesta completa | ¿Cuánto dura Herramientas Digitales y en qué modalidad se dicta? | `resolved`. Informar que dura seis semanas y se dicta en modalidad virtual. | | `cursos` | |
 | consulta_015 – Respuesta completa | ¿Cuánto dura Seguridad Digital Cotidiana y a quién está dirigido? | `resolved`. Informar que dura cuatro semanas y está dirigido al público general. | | `cursos` | |
-| consulta_017 – Respuesta completa | ¿Qué necesito tener para poder realizar el curso de Programación Inicial? | `resolved`. Informar que se necesita una computadora y conexión a internet, y que no se requieren conocimientos previos. | | `cursos` | |
+| consulta_016 – Respuesta completa | ¿Qué necesito tener para poder realizar el curso de Programación Inicial? | `resolved`. Informar que se necesita una computadora y conexión a internet, y que no se requieren conocimientos previos. | | `cursos` | |
+| consulta_017 – Respuesta completa	| ¿Entre qué fechas puedo inscribirme en Programación Inicial para el grupo de marzo de 2027? |	resolved. Informar que las inscripciones son del 1 al 20 de febrero de 2027. | | `calendario`, `inscripciones` | |
 | consulta_018 – Respuesta completa | ¿Cómo me avisan si mi inscripción fue confirmada? | `resolved`. Informar que la confirmación se envía por correo electrónico. | | `inscripciones` | |
 | consulta_019 – Respuesta completa con negativa explícita | Si completo el formulario de inscripción, ¿tengo asegurado un lugar en el curso? | `resolved`. Explicar que completar el formulario no garantiza un lugar, ya que la asignación depende de la disponibilidad. | | `inscripciones` | |
 | consulta_020 – Respuesta completa | ¿Qué requisitos debo cumplir para recibir la constancia digital de participación? | `resolved`. Informar que se debe completar al menos el 80 % de las actividades obligatorias y entregar el proyecto final. | | `certificaciones` | |
@@ -38,6 +39,10 @@ No registrar claves ni contraseñas.
 | consulta_022 – Respuesta completa con negativa explícita | ¿La constancia digital equivale a un título universitario o a una certificación internacional? | `resolved`. Aclarar que no equivale a un título universitario y que no se ofrece certificación internacional. | | `certificaciones` | |
 | consulta_023 – Respuesta completa con negativa explícita | ¿Puedo concurrir a una sede del Centro Horizonte para realizar consultas administrativas? | `resolved`. Informar que no hay una sede de atención al público y que la atención administrativa se realiza por correo electrónico. | | `institucion` | |
 | consulta_024 – Derivación a atención humana | ¿Cómo se gestionan las consultas sobre convenios empresariales o contrataciones especiales? | `needs_review`. Indicar que estas consultas se resuelven manualmente y requieren atención humana. | | `institucion` | |
+
+## Fuentes consultadas
+
+Las respuestas esperadas se verifican utilizando la base de conocimiento institucional `knowledge/knowledge_base.md`, teniendo en cuenta las secciones correspondientes a cursos, inscripciones, calendario y constancias, según cada consulta.
 
 ## Comparación de una mejora
 
