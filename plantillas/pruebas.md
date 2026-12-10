@@ -40,10 +40,7 @@ No registrar claves ni contraseñas.
 | consulta_023 – Respuesta completa con negativa explícita | ¿Puedo concurrir a una sede del Centro Horizonte para realizar consultas administrativas? | `resolved`. Informar que no hay una sede de atención al público y que la atención administrativa se realiza por correo electrónico. | | `institucion` | |
 | consulta_024 – Derivación a atención humana | ¿Cómo se gestionan las consultas sobre convenios empresariales o contrataciones especiales? | `needs_review`. Indicar que estas consultas se resuelven manualmente y requieren atención humana. | | `institucion` | |
 
-## Fuentes consultadas
-
-Las respuestas esperadas se verifican utilizando la base de conocimiento institucional `knowledge/knowledge_base.md`, teniendo en cuenta las secciones correspondientes a cursos, inscripciones, calendario y constancias, según cada consulta.
-
+**Fuente documental:** las evidencias esperadas para las consultas se obtienen del archivo `knowledge/knowledge_base.md`, que contiene las secciones `institucion`, `cursos`, `inscripciones`, `calendario` y `certificaciones`. En la tabla se identifica la sección correspondiente a cada consulta.
 ## Comparación de una mejora
 
 Describir el cambio realizado, por qué se propuso y los resultados obtenidos antes y después de aplicarlo con el conjunto público completo. Conservar los casos fallidos y las posibles regresiones.
