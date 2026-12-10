@@ -27,7 +27,7 @@ Indiquen versión del modelo y n8n, fecha, comando, copia de datos y cómo repet
 | consulta_018 | ¿Cómo me avisan si mi inscripción fue confirmada? | | | | |
 | consulta_019 | Si completo el formulario de inscripción, ¿tengo asegurado un lugar en el curso? | | | | |
 | consulta_020 | ¿Qué requisitos debo cumplir para recibir la constancia digital de participación? | | | | |
-| consulta_021 | | | | | |
+| consulta_021 | ¿Cuánto tiempo después de terminar el curso envían la constancia digital? | | | | |
 | consulta_022 | ¿La constancia digital equivale a un título universitario o a una certificación internacional? | | | | |
 | consulta_023 | | | | | |
 | consulta_024 | | | | | |****
