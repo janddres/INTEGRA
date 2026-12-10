@@ -30,7 +30,7 @@ Indiquen versión del modelo y n8n, fecha, comando, copia de datos y cómo repet
 | consulta_021 | ¿Cuánto tiempo después de terminar el curso envían la constancia digital? | | | | |
 | consulta_022 | ¿La constancia digital equivale a un título universitario o a una certificación internacional? | | | | |
 | consulta_023 | ¿Puedo concurrir a una sede del Centro Horizonte para realizar consultas administrativas? | | | | |
-| consulta_024 | | | | | |****
+| consulta_024 | ¿Cómo se gestionan las consultas sobre convenios empresariales o contrataciones especiales? | | | | |
 
 ## Comparación de una mejora
 
