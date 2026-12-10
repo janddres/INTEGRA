@@ -29,7 +29,7 @@ Indiquen versión del modelo y n8n, fecha, comando, copia de datos y cómo repet
 | consulta_020 | ¿Qué requisitos debo cumplir para recibir la constancia digital de participación? | | | | |
 | consulta_021 | ¿Cuánto tiempo después de terminar el curso envían la constancia digital? | | | | |
 | consulta_022 | ¿La constancia digital equivale a un título universitario o a una certificación internacional? | | | | |
-| consulta_023 | | | | | |
+| consulta_023 | ¿Puedo concurrir a una sede del Centro Horizonte para realizar consultas administrativas? | | | | |
 | consulta_024 | | | | | |****
 
 ## Comparación de una mejora
