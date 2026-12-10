@@ -26,7 +26,7 @@ Indiquen versión del modelo y n8n, fecha, comando, copia de datos y cómo repet
 | consulta_017 | ¿Qué necesito tener para poder realizar el curso de Programación Inicial? | | | | |
 | consulta_018 | ¿Cómo me avisan si mi inscripción fue confirmada? | | | | |
 | consulta_019 | Si completo el formulario de inscripción, ¿tengo asegurado un lugar en el curso? | | | | |
-| consulta_020 | | | | | |
+| consulta_020 | ¿Qué requisitos debo cumplir para recibir la constancia digital de participación? | | | | |
 | consulta_021 | | | | | |
 | consulta_022 | | | | | |
 | consulta_023 | | | | | |
