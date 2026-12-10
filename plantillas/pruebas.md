@@ -4,9 +4,9 @@
 
 - **Versión de n8n:** 2.46.5.
 - **Modelo:** gemini-3.5-flash-lite.
-- **Fecha de ejecución:** pendiente.
+- **Fecha de ejecución:** 10/12/2026.
 - **Comando utilizado:** pendiente de registrar.
-- **Copia de datos:** utilizar una copia del conjunto de consultas para realizar las pruebas.
+- **Copia de datos:** Se utilizará una copia del conjunto de consultas para realizar las pruebas, evitando modificar los archivos originales.
 - **Procedimiento:** ejecutar el procesador de Python con las consultas de prueba, verificar las respuestas recibidas desde n8n y comprobar que los resultados se guarden correctamente en el archivo de estado. Repetir la ejecución para comprobar que no se envíen nuevamente las consultas ya resueltas o derivadas a revisión.
 
 No registrar claves ni contraseñas.
@@ -23,7 +23,7 @@ No registrar claves ni contraseñas.
 | consulta_006 – Respuesta completa | ¿Cómo puedo contactar al área administrativa? | `resolved`. Informar que la atención administrativa se realiza exclusivamente por correo electrónico: consultas@centrohorizonte.example. | | `institucion` | |
 | consulta_007 – Consulta con varias partes | ¿Piden experiencia para Programación Inicial y cuál es su horario? | `resolved`. Informar que no se requiere experiencia previa y que el curso se dicta los martes y jueves de 19:00 a 21:00. | | `cursos`, `calendario` | |
 | consulta_008 – Consulta con varias partes | ¿Programación Inicial es gratuito y entregan algún certificado? | `resolved`. Informar que es gratuito y explicar que se entrega una constancia digital si se cumplen los requisitos. | | `cursos`, `certificaciones` | |
-| consulta_009 – Consulta mixta con información no publicada | Tengo 17 años. ¿Puedo inscribirme y planean ofrecer cursos presenciales en enero de 2027? | `needs_review`. La edad cumple el requisito mínimo, pero no hay información confirmada sobre cursos presenciales en enero. Derivar la consulta completa a revisión. | | `institucion`, `inscripciones`, `calendario` | |
+| consulta_009 – Consulta mixta con información no publicada | Tengo 17 años. ¿Puedo inscribirme y planean ofrecer cursos presenciales en enero de 2027? | `needs_review`. La edad cumple el requisito mínimo, pero no hay información confirmada sobre cursos presenciales en enero. Derivar la consulta completa a revisión. | | `cursos`, `inscripciones`, `calendario` | |
 | consulta_010 – Falta de información | ¿Cómo me inscribo y puedo pagar en cuotas? | `needs_review`. Explicar que la inscripción se realiza mediante un formulario electrónico, pero no hay información publicada sobre pagos en cuotas. | | `inscripciones` | |
 | consulta_011 – Información futura no publicada | ¿Habrá cursos presenciales durante enero de 2027? | `needs_review`. No confirmar actividades presenciales porque no hay fechas ni horarios publicados. | | `cursos`, `calendario` | |
 | consulta_012 – Pregunta ambigua | ¿Cuánto dura el curso? | `needs_review`. Solicitar que se aclare a cuál de los cursos se refiere. | | `cursos` | |
