@@ -21,6 +21,7 @@ def read_queries(folder_path):
             f"No se encontró la carpeta: {folder}"
         )
 
+    # Buscamos los archivos TXT y los ordenamos.
     files = sorted(folder.glob("*.txt"))
 
     # Verificar que haya archivos txt
@@ -28,17 +29,17 @@ def read_queries(folder_path):
         print("AVISO: No se encontraron archivos TXT")
         return queries
 
-    # Leer cada archivo
+    # Leemos cada archivo.
     for file in files:
-        contenido = file.read_text(encoding="utf-8").strip()
+        content = file.read_text(encoding="utf-8").strip()
 
         # Ignorar archivos vacíos
-        if not contenido:
+        if not content:
             continue
 
         queries.append({
             "id": file.stem,
-            "archivo": file.name,
-            "consulta": contenido
+            "question": content
         })
+
     return queries

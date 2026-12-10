@@ -1,0 +1,50 @@
+[
+    {
+        "id": "consulta_001",
+        "question": "¿Necesito saber programar para inscribirme en Programación Inicial?"
+    },
+    {
+        "id": "consulta_002",
+        "question": "¿Qué días y a qué hora se dicta Programación Inicial en marzo de 2027?"
+    },
+    {
+        "id": "consulta_003",
+        "question": "¿Qué datos necesito para completar la inscripción?"
+    },
+    {
+        "id": "consulta_004",
+        "question": "¿Programación Inicial tiene costo?"
+    },
+    {
+        "id": "consulta_005",
+        "question": "¿Cómo consigo la constancia digital?"
+    },
+    {
+        "id": "consulta_006",
+        "question": "¿Cómo puedo contactar al área administrativa?"
+    },
+    {
+        "id": "consulta_007",
+        "question": "¿Piden experiencia para Programación Inicial y cuál es su horario?"
+    },
+    {
+        "id": "consulta_008",
+        "question": "¿Programación Inicial es gratuito y entregan algún certificado?"
+    },
+    {
+        "id": "consulta_009",
+        "question": "Tengo 17 años. ¿Puedo inscribirme y planean ofrecer cursos presenciales en enero de 2027?"
+    },
+    {
+        "id": "consulta_010",
+        "question": "¿Cómo me inscribo y puedo pagar en cuotas?"
+    },
+    {
+        "id": "consulta_011",
+        "question": "¿Habrá cursos presenciales durante enero de 2027?"
+    },
+    {
+        "id": "consulta_012",
+        "question": "¿Cuánto dura el curso?"
+    }
+]
