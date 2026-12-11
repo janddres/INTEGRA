@@ -34,8 +34,8 @@ Pueden usar las plantillas de `plantillas/` para crear los documentos de `docs/`
 
 Durante el proyecto, reemplacen esta sección con información concreta:
 
-- Nombre del equipo e integrantes.
-- Qué construyeron y cómo recorre el sistema una consulta.
+- Nombre del equipo e integrantes: `Integra` - (Nabila Barea, Agostina Ramírez, Andrés Aranda)
+- Qué construyeron y cómo recorre el sistema una consulta: Un sistema que automatice la gestión de consultas del Centro Horizonte. - 
 - Cómo configurar e importar el workflow, seleccionar la credencial y ejecutar el procesador desde una copia limpia. Pueden enlazar la guía común para la instalación.
 - Cómo reproducir las pruebas y dónde consultar sus evidencias.
 - Decisiones, resultados y limitaciones, con enlaces a `docs/diseno.md`, `docs/bitacora.md` y `docs/pruebas.md`.
