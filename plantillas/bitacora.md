@@ -81,7 +81,7 @@ Evidencia: commit [99d23d0](https://github.com/janddres/SIGC/commit/99d23d0) (wo
 
 - **Fecha y participantes**: 09/12/2026 al 11/12/2026 - Nabila
 - **Propósito de la sesión**: Avance en las pruebas.
-- **Cambios realizados y evidencia asociada**: (completar Nabila)
+- **Cambios realizados y evidencia asociada**: Preparé y ejecuté las 12 consultas iniciales del procesador Python, registrando los resultados en docs/pruebas.md. También organicé los resultados obtenidos: 8 consultas quedaron en estado resolved y 4 en needs_review. Incorporé 12 consultas adicionales para futuras pruebas, identificadas desde consulta_013 hasta consulta_024.
 - **Dificultades y cómo se investigaron**: Durante la primera ejecución tuve que corregir la configuración del workflow de n8n para que recibiera correctamente los bloques de consultas. También detecté que, al ejecutar nuevamente `py main.py`, se volvían a enviar las 12 consultas ya procesadas. Se identificó que faltaba corregir la persistencia de los estados y se lo comuniqué a Andrés.
 - **Respuestas no fundamentadas**: Aclaré que el sistema depende de la información de `knowledge/knowledge_base.md` y que no debe inventar datos cuando la documentación no contiene información suficiente.
 - **Decisiones de derivación**: Registré que las consultas 009, 010, 011 y 012 fueron derivadas correctamente a revisión humana y que no se detectaron derivaciones incorrectas en esos 12 casos.
