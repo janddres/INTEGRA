@@ -74,10 +74,3 @@ Describir el cambio realizado, por qué se propuso y los resultados obtenidos an
 
 ## Limitaciones
 
-Durante las pruebas se identificaron las siguientes limitaciones:
-
-- **Problemas técnicos:** durante la primera ejecución fue necesario corregir la configuración del flujo de n8n para que recibiera correctamente los bloques de consultas. También se detectó un problema en la persistencia de los estados, ya que al repetir la ejecución se volvían a enviar consultas que ya habían sido procesadas. Este aspecto fue identificado para su corrección.
-
-- **Respuestas no fundamentadas en la base de conocimientos:** el sistema depende de la información disponible en `knowledge/knowledge_base.md`. Cuando la documentación no contiene datos suficientes, no debe inventar información ni confirmar fechas, condiciones o servicios que no estén publicados.
-
-- **Decisiones de derivación:** las consultas ambiguas, incompletas o que requieren información no disponible deben derivarse a revisión humana. En los 12 casos ejecutados, las consultas 009, 010, 011 y 012 fueron derivadas correctamente. No se identificaron derivaciones incorrectas en este conjunto de pruebas.
