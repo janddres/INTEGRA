@@ -1,0 +1,111 @@
+{
+    "lote": 1,
+    "total_consultas": 12,
+    "cantidad_procesada": 10,
+    "resultados": [
+        {
+            "id": "consulta_001",
+            "category": "cursos",
+            "status": "resolved",
+            "answer": "No, no se requieren conocimientos previos de programación para inscribirse en Programación Inicial.",
+            "reason": null,
+            "sources": [
+                "cursos"
+            ]
+        },
+        {
+            "id": "consulta_002",
+            "category": "horarios",
+            "status": "resolved",
+            "answer": "Programación Inicial se reúne los martes y jueves de 19:00 a 21:00, hora de Uruguay.",
+            "reason": null,
+            "sources": [
+                "calendario"
+            ]
+        },
+        {
+            "id": "consulta_003",
+            "category": "inscripciones",
+            "status": "resolved",
+            "answer": "Para inscribirse se requiere tener al menos 16 años, informar una dirección de correo y completar los datos solicitados en el formulario electrónico.",
+            "reason": null,
+            "sources": [
+                "inscripciones"
+            ]
+        },
+        {
+            "id": "consulta_004",
+            "category": "cursos",
+            "status": "resolved",
+            "answer": "No, Programación Inicial es gratuito.",
+            "reason": null,
+            "sources": [
+                "cursos"
+            ]
+        },
+        {
+            "id": "consulta_005",
+            "category": "certificaciones",
+            "status": "resolved",
+            "answer": "Para recibir la constancia digital de participación, los estudiantes deben completar al menos el 80% de las actividades obligatorias y entregar el proyecto final. La constancia se envía en formato PDF dentro de las dos semanas siguientes a la finalización del curso.",
+            "reason": null,
+            "sources": [
+                "certificaciones"
+            ]
+        },
+        {
+            "id": "consulta_006",
+            "category": "institucion",
+            "status": "resolved",
+            "answer": "La atención administrativa se realiza exclusivamente por correo electrónico a consultas@centrohorizonte.example.",
+            "reason": null,
+            "sources": [
+                "institucion"
+            ]
+        },
+        {
+            "id": "consulta_007",
+            "category": "cursos",
+            "status": "resolved",
+            "answer": "Para Programación Inicial no se solicita experiencia previa. Las clases se reúnen los martes y jueves de 19:00 a 21:00, hora de Uruguay.",
+            "reason": null,
+            "sources": [
+                "inscripciones",
+                "calendario"
+            ]
+        },
+        {
+            "id": "consulta_008",
+            "category": "cursos",
+            "status": "resolved",
+            "answer": "Sí, Programación Inicial es gratuito. Los estudiantes que completan al menos el 80% de las actividades obligatorias y entregan el proyecto final reciben una constancia digital de participación en formato PDF.",
+            "reason": null,
+            "sources": [
+                "cursos",
+                "certificaciones"
+            ]
+        },
+        {
+            "id": "consulta_009",
+            "category": "inscripciones",
+            "status": "needs_review",
+            "answer": null,
+            "reason": "La consulta incluye dos preguntas: sobre la edad (que se puede responder afirmativamente porque piden al menos 16 años) y sobre cursos presenciales en enero de 2027. La documentación indica que no hay información publicada sobre cursos presenciales para el verano y que no hay fechas de inicio anunciadas para enero de 2027, lo cual requiere revisión sobre esa parte.",
+            "sources": [
+                "inscripciones",
+                "cursos",
+                "calendario"
+            ]
+        },
+        {
+            "id": "consulta_010",
+            "category": "inscripciones",
+            "status": "needs_review",
+            "answer": null,
+            "reason": "La documentación no tiene información publicada sobre pagos en cuotas para actividades que tuvieran costo.",
+            "sources": [
+                "inscripciones"
+            ]
+        }
+    ]
+}

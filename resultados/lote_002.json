@@ -1,0 +1,26 @@
+{
+    "lote": 2,
+    "total_consultas": 12,
+    "cantidad_procesada": 2,
+    "resultados": [
+        {
+            "id": "consulta_011",
+            "category": "cursos",
+            "status": "needs_review",
+            "answer": null,
+            "reason": "La documentación indica que no hay información publicada sobre cursos en modalidad presencial para el verano, por lo que no es posible afirmar si habrá o no cursos presenciales en enero de 2027.",
+            "sources": [
+                "cursos",
+                "calendario"
+            ]
+        },
+        {
+            "id": "consulta_012",
+            "category": "cursos",
+            "status": "needs_review",
+            "answer": null,
+            "reason": "La consulta es ambigua porque no especifica a qué curso se refiere (Programación Inicial, Herramientas Digitales o Seguridad Digital Cotidiana).",
+            "sources": []
+        }
+    ]
+}

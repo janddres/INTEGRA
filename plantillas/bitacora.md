@@ -1,0 +1,115 @@
+
+# Bitácora del equipo "INTEGRA"
+
+## Integrantes y acuerdos
+
+Integrantes: Nabila, Agostina y Andrés. 
+
+Responsabilidades (acordadas el 08/12/2026):
+- Agostina: workflow de n8n y prompt de Gemini. La revisa Andrés.
+- Andrés: procesador Python y pruebas técnicas. Lo revisa Nabila.
+- Nabila: resultados esperados, casos propios, registro de pruebas y presentación. La revisa Agostina.
+- Todos: bitácora, diseño, integración, mejora y ensayo de la defensa.
+
+Revisión entre pares: cada integrante trabaja en su propia rama y otro integrante revisa los cambios antes de unirlos a main.
+
+
+
+## Registro de trabajo
+
+- **Fecha y participantes**: 01/12/2026 - Nabila, Agostina y Andrés
+- **Propósito de la sesión**: Primer encuentro y coordinación del trabajo inicial. 
+	No se asignan responsabilidades iniciales. Se acordarán en los siguientes dias.
+- **Cambios realizados y evidencia asociada**: No se ralizaron cambios en esta reunión.
+- **Decisiones y motivos**: Se decide leer la documentación a fin de comprender el proyecto propuesto. También se acuerda, en principio, tener el proyecto básico funcionando y a partir de allí sí poder avanzar con posibles mejoras sobre el mismo para poder llegar al menos con lo mínimo necesario resuelto. Se decide utilizar las plantillas proporcionadas en el curso para facilitar la tarea de las diferentes documentaciones con un orden ya propuesto y funcional. Nos pusimos de acuerdo en tener en cuenta la charla de la clase pasada sobre la IA y su uso Ético.
+- **Dificultades y cómo se investigaron**: No se identifican graves dificultades en esta reunión. Solamente una alta dedicación horaria laboral de los integrantes que se resuelven haciendo un pequeño calendario con posibles horarios disponibles de cada uno. 
+- **Uso de IA o ayuda externa y cómo se verificó**: No se utilizó IA en esta reunión.
+- **Material generado que se corrigió o descartó y motivo**: 
+- **Próximos pasos y responsables**: Generar una división del trabajo. Chequear que tengamos las especificaciones técnicas requeridas para correr la solución propuesta en base a la guia propuesta por los docentes.
+- **Temas tratados**: Se trata los dias y horarios disponibles de los integrantes del equipo. 
+- **Tareas realizadas**: Se creó el repositorio en Git, se asignaron los colaboradores. Se creó un gmail compartido para el uso de n8n aunque sea luego local. 
+---------------------------------------------------------------------------------------------------------------------------
+
+ **Fecha y participantes**: 7/12/2026 - Nabila, Andrés y Agostina - Comunicación por el grupo de whatsapp
+- **Propósito: Conocer el estado de situación de un posible avance antes de la clase del día siguiente.
+Andrés: con la cuenta compartida de gmail del grupo creó un trello para la organización grupal con algunas tareas iniciales.
+Nabila: recoge datos básicos de cada uno y consulta si el nombre será el mismo que el proyecto SIGC o cuál para una presentación que está comenzando en canva también con la cuenta del grupo.
+Agostina: Imprime una posible división de tareas realizadas con la ayuda de Claude (IA) y realiza unos primeros visuales de apoyo para el grupo en el desarrollo de la solución con la herramienta de IA conocida en este curso NAPKIN.
+
+El nombre SIGC se decice para el proyecto, el grupo en sí se llama INTEGRA que es más fácil de pronunciar, hace alusión directa a la solución planteada que integra varias herramientas, es corto y concreto.
+
+----------------------------------------------------------------------------------------------------------------------------
+
+- **Fecha y participantes**: 08/12/2026 - Nabila, Agostina y Andrés
+- **Propósito de la sesión**: Segundo encuentro, distribución de tareas y comenzar las que se puedan.
+- **Cambios realizados y evidencia asociada**:
+    - Andrés: código inicial del procesador y bitácora ([68738a0](https://github.com/janddres/SIGC/commit/68738a0), [6b23a00](https://github.com/janddres/SIGC/commit/6b23a00)), separación de sesiones en la bitácora ([645f7a8](https://github.com/janddres/SIGC/commit/645f7a8)), reorganización de objetos Python ([5751a57](https://github.com/janddres/SIGC/commit/5751a57)), consultas adicionales en inbox ([1722c9c](https://github.com/janddres/SIGC/commit/1722c9c)) y unión de su rama a main ([0394bfa](https://github.com/janddres/SIGC/commit/0394bfa)).
+    - Agostina: documentación inicial, diseño y bitácora ([d765fb7](https://github.com/janddres/SIGC/commit/d765fb7)).
+- **Decisiones y motivos**: Se decide distribuir las actividades de la siguiente manera: 
+    - Agostina: workflow de n8n y prompt de Gemini, Testing: andrés
+    - Andrés: Procesador Python y pruebas técnicas, Testing: Nabila
+    - Nabila: Resultado esperado de las consultas, casos propios, registro en docs y armado de la presentación, Testing: Agostina
+    - Todos Bitácora, diseño, integración, mejora y ensayo de la defensa, Testing: todos
+	Cada uno se sintió cómodo con lo que le tocó y eso motivo a la aceptación unánime de dicha división.
+- **Dificultades y cómo se investigaron**: No se indentifican dificultades en esta reunión.
+- - **Uso de IA o ayuda externa y cómo se verificó**: Se usó Claude (IA) para preparar una propuesta de reparto de tareas y un plan de trabajo por días. La propuesta se revisó y se ajustó en equipo durante la clase antes de aceptarla.
+- **Material generado que se corrigió o descartó y motivo**: Primeros objetos python. Uno de los objetos se descartó porque enviaba preguntas con interacción del usuario es src/reader_yield.py. El otro objeto que se eliminó es src/knowledgebase.py, es interactuaba con la base de conocimientos y no era necesario, el n8n interactúa con la base.
+- **Próximos pasos y responsables**: Las definidas en decisiones.
+- **Temas tratados**: Distribución y metodología del trabajo, disponibilidad horaria, análisis del bosquejo del flujo total de la solución y de los estados que esperábamos en los casos de pruebas.
+- **Tareas realizadas**: Comienzo del workflow de n8n, actualización de esta bitácora, y comienzo de resolución de los estados de respuestas esperadas en las preguntas planteadas por los profesores en inbox. Se acuerda que cada quien será principal responsable de la tarea así evitamos grandes conflictos por lo menos al comienzo.
+
+ - **Alternativas evaluadas**: Los profesores señalaron posibles inconvenientes de un flujo lineal, en el que un modelo generativo (Gemini) se encarga tanto de clasificar como de redactar. Sugirieron evaluar modelos de decisión como Laya (código abierto, se ejecuta localmente) o Jev (servicio de TypeSafe AI), que devuelven directamente una opción de una lista o un sí/no en lugar de texto, y que podrían usarse para clasificar o derivar las consultas antes de llamar a Gemini. Lo consideraron más importante que recibir las consultas desde otro lugar, como el correo electrónico. El equipo decidió no incorporarlos por ahora, para priorizar tener la solución básica funcionando, pero no se descartan si queda tiempo.
+___________________________________________________________________________________________________________________
+
+ 9/12 al 11/12 - Avance particular en las tareas asignadas.
+
+
+- **Fecha y participantes**: 09/12/2026 al 10/12/2026 - Agostina
+- **Propósito de la sesión**: Armar, probar y publicar el workflow de n8n.
+- **Cambios realizados y evidencia asociada**: Workflow terminado y publicado: Webhook → lectura de la base de conocimiento → Gemini → control del formato → respuesta. Exportado como workflow.json en la rama Agos. 
+Evidencia: commit [99d23d0](https://github.com/janddres/SIGC/commit/99d23d0) (workflow) y commit [1691e43](https://github.com/janddres/SIGC/commit/1691e43) (bitácora).
+- **Decisiones y motivos**:
+    - La base de conocimiento se envía completa a Gemini porque es corta.
+    - El nodo Code revisa que la respuesta cumpla el contrato; si no cumple, da error.
+- **Dificultades y cómo se investigaron**:
+    - "Execute step" del Basic LLM Chain no mostraba resultado ni quedaba registrado en Executions. Se resolvió ejecutando el workflow completo con una consulta enviada desde PowerShell.
+    - Chrome traducía la página de n8n y mostraba "cuerpo" y "pregunta" en lugar de body y question. Se desactivó la traducción.
+- **Uso de IA o ayuda externa y cómo se verificó**: Se usó Claude como guía para configurar los nodos, el prompt y el código. Se verificó probando consultas y comparando las respuestas con la base de conocimiento.
+- **Material generado que se corrigió o descartó y motivo**: La consulta "¿Va a haber cursos presenciales en verano?" dio resolved cuando debía dar needs_review. Se deja como caso para la mejora.
+- **Próximos pasos y responsables**: Andrés integra el workflow con Python. Pasar el caso fallido a Nabila.
+
+
+- **Fecha y participantes**: 09/12/2026 al 11/12/2026 - Nabila
+- **Propósito de la sesión**: Avance en las pruebas.
+- **Cambios realizados y evidencia asociada**: (completar Nabila)
+- **Dificultades y cómo se investigaron**: Durante la primera ejecución tuve que corregir la configuración del workflow de n8n para que recibiera correctamente los bloques de consultas. También detecté que, al ejecutar nuevamente `py main.py`, se volvían a enviar las 12 consultas ya procesadas. Se identificó que faltaba corregir la persistencia de los estados y se lo comuniqué a Andrés.
+- **Respuestas no fundamentadas**: Aclaré que el sistema depende de la información de `knowledge/knowledge_base.md` y que no debe inventar datos cuando la documentación no contiene información suficiente.
+- **Decisiones de derivación**: Registré que las consultas 009, 010, 011 y 012 fueron derivadas correctamente a revisión humana y que no se detectaron derivaciones incorrectas en esos 12 casos.
+- **Uso de IA o ayuda externa y cómo se verificó**: (completar Nabila)
+- **Material generado que se corrigió o descartó y motivo**: (completar Nabila)
+- **Próximos pasos y responsables**: (completar Nabila)
+
+
+
+- **Fecha y participantes**: 09/12/2026 al 11/12/2026 - Andrés
+- **Propósito de la sesión**: (¿En qué trabajaste estos días? Por ejemplo: avanzar con el procesador Python)
+- **Cambios realizados y evidencia asociada**: (¿Qué funciones agregaste o cambiaste? Poné los commits con link, por ejemplo [abc1234](https://github.com/janddres/SIGC/commit/abc1234))
+- **Decisiones y motivos**: (¿Qué decidiste y por qué? Por ejemplo: cómo se guarda el estado, cuándo se considera una respuesta inválida, qué pasa con las consultas vacías)
+- **Dificultades y cómo se investigaron**: (¿Qué no funcionó y cómo lo resolviste? Por ejemplo: la persistencia que reenviaba las 12 consultas, según avisó Nabila)
+- **Uso de IA o ayuda externa y cómo se verificó**: (¿Usaste IA? ¿Para qué parte del código y cómo comprobaste que funcionaba? Si no, "No se utilizó IA")
+- **Material generado que se corrigió o descartó y motivo**: (¿Algo que hiciste y después cambiaste o borraste? ¿Por qué?)
+- **Próximos pasos y responsables**: (¿Qué te falta? Por ejemplo: integrar con el workflow de Agostina, renombrar main.py a processor.py, pruebas técnicas)
+
+
+
+_____________________________________________________________________________________________________________________________
+
+
+- **Fecha y participantes**: 11/12/2026 - Nabila, Andrés y Agostina
+- **Propósito de la sesión**: Principalmente la puesta a punto en equipo de los avances particulares. Chequear el flujo funcionando, analizar tareas pendientes y realizar una nueva división en caso de ser necesario.
+- **Cambios realizados y evidencia asociada**:
+- **Decisiones y motivos**:
+- **Dificultades y cómo se investigaron**:
+- **Uso de IA o ayuda externa y cómo se verificó**:
+- **Material generado que se corrigió o descartó y motivo**:
+- **Próximos pasos y responsables**:
