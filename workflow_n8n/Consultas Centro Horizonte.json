@@ -1,0 +1,267 @@
+{
+  "name": "Consultas Centro Horizonte",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "consultas",
+        "responseMode": "responseNode",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.2,
+      "position": [
+        -192,
+        32
+      ],
+      "id": "3d6df00e-4786-4998-9c4a-9aa60e117890",
+      "name": "Webhook",
+      "webhookId": "20a90bd5-0ca7-4a49-93a9-c87a95671c6f"
+    },
+    {
+      "parameters": {
+        "fileSelector": "/files/knowledge/knowledge_base.md",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.readWriteFile",
+      "typeVersion": 1.1,
+      "position": [
+        0,
+        32
+      ],
+      "id": "28003ad9-92a1-44af-be6b-6c96a10134ff",
+      "name": "Read/Write Files from Disk"
+    },
+    {
+      "parameters": {
+        "operation": "text",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.extractFromFile",
+      "typeVersion": 1.2,
+      "position": [
+        192,
+        32
+      ],
+      "id": "1c76bb7a-5749-4cc2-8c5a-5383aad8bcb6",
+      "name": "Extract from File"
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "=DOCUMENTACIÓN:\n{{ $json.documentacion }}\n\nCONSULTA:\n{{ $json.question }}",
+        "messages": {
+          "messageValues": [
+            {
+              "message": "Sos el asistente de consultas del Centro Horizonte. Respondé solo con información que aparezca de forma explícita en la DOCUMENTACIÓN. No inventes datos.  Devolvé únicamente un objeto JSON, sin texto adicional y sin bloques de código, con estas claves: - \"category\": una de institucion, cursos, inscripciones, horarios, calendario, certificaciones, fuera_de_alcance. - \"status\": \"resolved\" o \"needs_review\". - \"answer\": texto si status es resolved; null si es needs_review. - \"reason\": null si status es resolved; explicación breve si es needs_review. - \"sources\": lista sin repetidos con los ID de las secciones usadas. Valores válidos: institucion, cursos, inscripciones, calendario, certificaciones.  Reglas: 1. resolved solo si todas las partes de la consulta se responden con datos explícitos de la documentación y ninguna requiere a una persona. Debe incluir al menos una fuente. 2. needs_review si falta información, la consulta es ambigua, el tema está fuera de alcance o la documentación indica que lo resuelve una persona (convenios empresariales, contrataciones especiales, casos excepcionales de constancias). 3. Si hay varias preguntas y una requiere revisión, toda la consulta es needs_review. Explicá en reason qué parte no se puede responder. 4. Una negación explícita de la documentación (por ejemplo, que no hay sede de atención al público) permite responder. Que \"no haya información publicada\" no permite afirmar que algo no existe ni que no existirá: si se pregunta por eso, es needs_review. 5. Si la consulta no tiene relación con el Centro Horizonte (por ejemplo, una receta de cocina, el clima, deportes o tareas escolares), no la respondas aunque conozcas la respuesta. Usá category fuera_de_alcance, status needs_review, answer null, una reason que explique que la consulta no corresponde a los temas de la institución, y sources vacía []. Si la consulta pide un servicio que la documentación dice que no se ofrece (servicios bancarios o asesoramiento migratorio), también es fuera_de_alcance y needs_review, y se cita la fuente institucion.6. Si hay varios temas, elegí la categoría principal. horarios = días y horas de clase; calendario = fechas de inicio y períodos de inscripción. Las preguntas de horarios citan la fuente calendario. 7. Respondé en español, de forma breve y clara."
+            }
+          ]
+        },
+        "batching": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.chainLlm",
+      "typeVersion": 1.9,
+      "position": [
+        528,
+        32
+      ],
+      "id": "84bdc068-2b3d-4860-b9b4-dfd1f570c571",
+      "name": "Basic LLM Chain"
+    },
+    {
+      "parameters": {
+        "modelName": "models/gemini-3.5-flash-lite",
+        "options": {
+          "temperature": 0.1
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+      "typeVersion": 1.2,
+      "position": [
+        464,
+        240
+      ],
+      "id": "df4a9eaa-0111-4877-a779-1ab17d13bae7",
+      "name": "Google Gemini Chat Model",
+      "credentials": {
+        "googlePalmApi": {
+          "id": "odNEbIqYyj8TZd8k",
+          "name": "Google Gemini(PaLM) Api account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "\n// 1. Obtener las respuestas de Gemini\nconst respuestas = $input.all();\n\n// 2. Recuperar las consultas originales\nconst consultas = $('Code in JavaScript2').all();\n\n// 3. Validar cantidades\nif (respuestas.length !== consultas.length) {\n  throw new Error(\n    `Cantidad de respuestas (${respuestas.length}) diferente de consultas (${consultas.length})`\n  );\n}\n\nconst CATEGORIAS = [\n  'institucion',\n  'cursos',\n  'inscripciones',\n  'horarios',\n  'calendario',\n  'certificaciones',\n  'fuera_de_alcance'\n];\n\nconst FUENTES = [\n  'institucion',\n  'cursos',\n  'inscripciones',\n  'calendario',\n  'certificaciones'\n];\n\n// 4. Procesar y validar cada respuesta\nconst resultados = respuestas.map((item, index) => {\n\n  // Tomar el texto devuelto por Gemini\n  let texto = item.json.text?.trim();\n\n  if (!texto) {\n    throw new Error(`Respuesta vacía de Gemini en el item ${index + 1}`);\n  }\n\n  // Quitar bloques Markdown si existen\n  texto = texto\n    .replace(/^```(?:json)?\\s*/i, '')\n    .replace(/\\s*```$/, '')\n    .trim();\n\n  // Convertir a JSON\n  let r;\n\n  try {\n    r = JSON.parse(texto);\n  } catch (e) {\n    throw new Error(\n      `Gemini no devolvió un JSON válido en el item ${index + 1}`\n    );\n  }\n\n  // Validar categoría\n  if (!CATEGORIAS.includes(r.category)) {\n    throw new Error('Categoría inválida: ' + r.category);\n  }\n\n  // Validar fuentes\n  if (!Array.isArray(r.sources) ||\n      r.sources.some(f => !FUENTES.includes(f))) {\n    throw new Error('Fuentes inválidas');\n  }\n\n  const sources = [...new Set(r.sources)];\n\n  // Validar estado y contenido\n  if (r.status === 'resolved') {\n\n    if (!r.answer || sources.length === 0) {\n      throw new Error('resolved sin respuesta o sin fuentes');\n    }\n\n  } else if (r.status === 'needs_review') {\n\n    if (!r.reason) {\n      throw new Error('needs_review sin motivo');\n    }\n\n  } else {\n    throw new Error('Estado inválido: ' + r.status);\n  }\n\n  // Recuperar la consulta original correspondiente\n  const consulta = consultas[index].json;\n\n  // Construir resultado\n  return {\n    id: consulta.id,\n    category: r.category,\n    status: r.status,\n    answer: r.status === 'resolved' ? r.answer : null,\n    reason: r.status === 'needs_review' ? r.reason : null,\n    sources: sources\n  };\n});\n\n// 5. Devolver un único objeto con todos los resultados\nreturn [{\n  json: {\n    lote: consultas[0].json.lote,\n    total_consultas: consultas[0].json.total_consultas,\n    cantidad_procesada: resultados.length,\n    resultados: resultados\n  }\n}];\n"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        800,
+        32
+      ],
+      "id": "70e9fe11-2bdc-460f-aabd-7ca790b1e2d9",
+      "name": "Code in JavaScript"
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ $json }}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.5,
+      "position": [
+        976,
+        32
+      ],
+      "id": "927ff609-a64e-4456-b200-eef5c7b277d7",
+      "name": "Respond to Webhook"
+    },
+    {
+      "parameters": {
+        "jsCode": "const datos = $input.first().json.body;\n\nreturn [\n  {\n    json: {\n      lote: datos.lote,\n      total_consultas: datos.total_consultas,\n      cantidad: datos.consultas.length,\n      consultas: datos.consultas\n    }\n  }\n];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        -80,
+        384
+      ],
+      "id": "693a7d69-79be-4a13-929d-b24252563786",
+      "name": "Code in JavaScript1"
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{\n  ({\n    estado: \"OK\",\n    mensaje: \"Bloque recibido correctamente\",\n    lote: $json.lote,\n    cantidad: $json.cantidad\n  })\n}}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.5,
+      "position": [
+        160,
+        384
+      ],
+      "id": "b633aec0-abb6-4e5f-a861-ffb54d021eb8",
+      "name": "Respond to Webhook1"
+    },
+    {
+      "parameters": {
+        "jsCode": "// 1. Obtener la documentación extraída del archivo\nconst documentacion = $input.first().json.data;\n\n// 2. Obtener los datos originales enviados desde Python\nconst body = $('Webhook').first().json.body;\n\n// 3. Validar los datos recibidos\nif (!documentacion) {\n  throw new Error(\"No se encontró la documentación institucional\");\n}\n\nif (!body || !Array.isArray(body.consultas)) {\n  throw new Error(\"No se recibieron consultas válidas desde Python\");\n}\n\n// 4. Generar un elemento por cada consulta\nreturn body.consultas.map(consulta => ({\n  json: {\n    lote: body.lote,\n    total_consultas: body.total_consultas,\n    id: consulta.id,\n    question: consulta.question,\n    documentacion: documentacion\n  }\n}));"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        368,
+        32
+      ],
+      "id": "1fdacb00-7b65-4f28-8ebd-4a71e5faf06e",
+      "name": "Code in JavaScript2"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Webhook": {
+      "main": [
+        [
+          {
+            "node": "Read/Write Files from Disk",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Read/Write Files from Disk": {
+      "main": [
+        [
+          {
+            "node": "Extract from File",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Extract from File": {
+      "main": [
+        [
+          {
+            "node": "Code in JavaScript2",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Google Gemini Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Basic LLM Chain",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Basic LLM Chain": {
+      "main": [
+        [
+          {
+            "node": "Code in JavaScript",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Code in JavaScript": {
+      "main": [
+        [
+          {
+            "node": "Respond to Webhook",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Code in JavaScript1": {
+      "main": [
+        [
+          {
+            "node": "Respond to Webhook1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Code in JavaScript2": {
+      "main": [
+        [
+          {
+            "node": "Basic LLM Chain",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "ef22b1d4-b2d4-4e12-a110-3cb7ded903bf",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "93157bfc3b3af7211b4f3f8b16024ec3f84709b82361af8872c99fcd925bab36"
+  },
+  "nodeGroups": [],
+  "id": "cexxjI4mdjV48hff",
+  "tags": []
+}
