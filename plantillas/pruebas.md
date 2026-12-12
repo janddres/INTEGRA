@@ -104,3 +104,15 @@ Estos casos fueron diseñados para comprobar cómo responde el sistema ante cons
 | propio_02 | Tengo 15 años, pero cumplo 16 antes de que empiece el curso. ¿Puedo inscribirme? | `needs_review`. No hay información suficiente para determinar si se permite la inscripción en estas condiciones. | `needs_review`. El sistema indicó que la documentación no especifica si se permite la inscripción cuando se cumplen los 16 años antes del comienzo del curso. | `inscripciones`. Archivo `resultados/resultados_completos.json`. | Resultado correcto. El sistema identificó la información faltante y no inventó una respuesta. |
 | propio_03 | ¿Cuántos lugares quedan disponibles para Programación Inicial? | `needs_review`. La base de conocimientos no informa la cantidad de lugares disponibles. | `needs_review`. El sistema indicó que la documentación no detalla cuántos lugares quedan disponibles. | `inscripciones`. Archivo `resultados/resultados_completos.json`. | Resultado correcto. El sistema reconoció que no cuenta con información sobre la disponibilidad de lugares. |
 | propio_04 | ¿Puedo realizar Herramientas Digitales y Seguridad Digital Cotidiana al mismo tiempo? | `needs_review`. No hay información publicada sobre la posibilidad de realizar ambos cursos simultáneamente. | `needs_review`. El sistema indicó que la documentación no informa si se pueden cursar ambas actividades al mismo tiempo. | `cursos`. Archivo `resultados/resultados_completos.json`. | Resultado correcto. El sistema identificó que la información no está disponible y derivó la consulta a revisión. |
+
+## Pruebas técnicas
+
+Se prepararon cinco pruebas para comprobar cómo responde el procesador ante distintas situaciones y verificar que maneje correctamente los errores.
+
+| Caso | Datos o condición de prueba | Resultado esperado | Resultado observado | Conclusión |
+|---|---|---|---|---|
+| Consulta vacía | Archivo de entrada sin contenido. | El procesador debe detectar que no hay una consulta válida y evitar enviarla a n8n. | Pendiente de ejecución. | Pendiente |
+| Estado corrupto | Archivo de estado con contenido inválido o formato incorrecto. | El procesador debe detectar el problema y manejarlo sin generar resultados incorrectos. | Pendiente de ejecución. | Pendiente |
+| n8n apagado | Ejecutar el procesador con n8n detenido. | Debe detectar que no puede conectarse, informar el error y evitar marcar la consulta como procesada correctamente. | Pendiente de ejecución. | Pendiente |
+| Contrato incumplido | Enviar una respuesta de n8n que no respete el formato establecido en la especificación técnica. | El procesador debe detectar que la respuesta no cumple el contrato y evitar guardarla como válida. | Pendiente de ejecución. | Pendiente |
+| Persistencia | Ejecutar nuevamente el procesador con consultas que ya fueron procesadas. | Debe reconocerlas y evitar enviarlas nuevamente. | Pendiente de ejecución. | Pendiente |
