@@ -1,0 +1,6 @@
+{
+  "webhook_url": "http://127.0.0.1:5678/webhook/consultas",
+  "inbox_dir": "inbox",
+  "results_file": "resultados/resultados_completos.json",
+  "batch_size": 10
+}
