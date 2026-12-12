@@ -113,3 +113,17 @@ ________________________________________________________________________________
 - **Uso de IA o ayuda externa y cómo se verificó**:
 - **Material generado que se corrigió o descartó y motivo**:
 - **Próximos pasos y responsables**:
+
+___________________________________________________________________________________________________________________
+
+- **Fecha y participantes**: 12/12/2026 - Nabila
+- **Propósito de la sesión**: Continuar con las pruebas del procesador y completar el registro de resultados.
+- **Cambios realizados y evidencia asociada**:
+  - Se ejecutaron los tres casos propios (`propio_02`, `propio_03` y `propio_04`), Evidencia: commit [52471a5](https://github.com/janddres/SIGC/commit/52471a53613afbc3f5a3dbfb9c1b9f70f4b84754).
+  - Se completaron y actualizaron los resultados de los casos propios y las 12 consultas adicionales. Evidencias: commits [9bc3697](https://github.com/janddres/SIGC/commit/9bc3697b4894517e7f545638460908d55255a9e5) y [fbff419](https://github.com/janddres/SIGC/commit/fbff41908247b02c1137a14f3bd764b11a96d8ec).
+  - Se realizó una segunda ejecución para comprobar que las consultas ya procesadas no se enviaran nuevamente.
+- **Decisiones y motivos**: Se decidió mantener registrados tanto los resultados correctos como las diferencias entre el comportamiento esperado y el observado, para identificar posibles mejoras.
+- **Dificultades y cómo se investigaron**: Se necesitó iniciar n8n desde la copia local actual del proyecto y configurar la carpeta de entrada para ejecutar las consultas adicionales. Luego se verificó que el procesador pudiera recibir y guardar los resultados correctamente.
+- **Uso de IA o ayuda externa y cómo se verificó**: Se utilizó IA como apoyo para organizar las pruebas y redactar la documentación. Los resultados se verificaron consultando el archivo `resultados/resultados_completos.json` y comparándolos con la información de la base de conocimientos.
+- **Material generado que se corrigió o descartó y motivo**: Se registraron las diferencias encontradas en `consulta_013`, que fue clasificada como `resolved` cuando se esperaba `needs_review`, y en `consulta_016`, cuya respuesta no incluyó todos los requisitos esperados.
+- **Próximos pasos y responsables**: Esperar la finalización de mejoras y volver a ejecutar las 12 consultas públicas para comparar los resultados antes y después del cambio. También continuar trabajando en la presentación del proyecto en Canva.
