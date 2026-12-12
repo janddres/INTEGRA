@@ -5,7 +5,7 @@
 - **Versión de n8n:** 2.46.5.
 - **Modelo:** gemini-3.5-flash-lite.
 - **Fecha de ejecución:** 11/12/2026.
-- **Comando utilizado:** `py processor.py`
+- **Comando utilizado:** `py main.py`
 - **Copia de datos:** Se utilizará una copia del conjunto de consultas para realizar las pruebas, evitando modificar los archivos originales.
 - **Procedimiento:** Ejecutar el procesador de Python con las consultas de prueba, verificar las respuestas recibidas desde n8n y comprobar que los resultados se guarden correctamente en el archivo de estado. Repetir la ejecución para comprobar que no se envíen nuevamente las consultas ya resueltas o derivadas a revisión.
 
@@ -86,6 +86,16 @@ Además de las 12 consultas iniciales, se incluyen 12 preguntas adicionales para
 | consulta_024 – Derivación a atención humana | ¿Cómo se gestionan las consultas sobre convenios empresariales o contrataciones especiales? | `needs_review`. Indicar que estas consultas se resuelven manualmente y requieren atención humana. | Pendiente de ejecución | `institucion` | |
 
 ## Pruebas propias de Nabila
+ **Entorno y procedimiento**
+
+- **Versión de n8n:** 2.46.5.
+- **Modelo:** gemini-3.5-flash-lite.
+- **Fecha de ejecución:** 12/12/2026.
+- **Comando utilizado:** `py processor.py`
+- **Copia de datos:** Se utilizará una copia de los datos de prueba para evitar modificar los archivos originales.
+- **Procedimiento:** Ejecutar el procesador con los casos propios, comprobar las respuestas recibidas desde n8n y verificar que los resultados queden guardados en el archivo de estado. Registrar el resultado observado y compararlo con el comportamiento esperado.
+  
+No registrar claves ni contraseñas.
 
 Estos casos fueron diseñados para comprobar cómo responde el sistema ante consultas que requieren información adicional o que no está disponible en la base de conocimientos.
 
