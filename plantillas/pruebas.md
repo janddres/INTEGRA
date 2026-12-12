@@ -92,8 +92,8 @@ Además de las 12 consultas iniciales, se incluyen 12 preguntas adicionales para
 - **Modelo:** gemini-3.5-flash-lite.
 - **Fecha de ejecución:** 12/12/2026.
 - **Comando utilizado:** `py processor.py`
-- **Copia de datos:** Se utilizará una copia de los datos de prueba para evitar modificar los archivos originales.
-- **Procedimiento:** Ejecutar el procesador con los casos propios, comprobar las respuestas recibidas desde n8n y verificar que los resultados queden guardados en el archivo de estado. Registrar el resultado observado y compararlo con el comportamiento esperado.
+- **Copia de datos:** Se utilizó una copia del proyecto descargada desde la rama Nabila1, para evitar modificar los archivos originales.
+- **Procedimiento:** Se ejecutó el procesador con los casos propios, se comprobaron las respuestas recibidas desde n8n y se verificó que los resultados quedaran guardados en el archivo resultados/resultados_completos.json. Luego se volvió a ejecutar el procesador para comprobar que no se enviaran nuevamente las consultas ya procesadas.
   
 No registrar claves ni contraseñas.
 
@@ -101,6 +101,6 @@ Estos casos fueron diseñados para comprobar cómo responde el sistema ante cons
 
 | Caso o identificador | Entrada o condición | Comportamiento esperado antes de ejecutar | Resultado observado | Fuentes y evidencia | Conclusión y acción |
 |---|---|---|---|---|---|
-| propio_02 | Tengo 15 años, pero cumplo 16 antes de que empiece el curso. ¿Puedo inscribirme? | `needs_review`. No hay información suficiente para determinar si se permite la inscripción en estas condiciones. | Pendiente de ejecución | Pendiente | Pendiente de ejecutar y registrar el resultado. |
-| propio_03 | ¿Cuántos lugares quedan disponibles para Programación Inicial? | `needs_review`. La base de conocimientos no informa la cantidad de lugares disponibles. | Pendiente de ejecución | Pendiente | Pendiente de ejecutar y registrar el resultado. |
-| propio_04 | ¿Puedo realizar Herramientas Digitales y Seguridad Digital Cotidiana al mismo tiempo? | `needs_review`. No hay información publicada sobre la posibilidad de realizar ambos cursos simultáneamente. | Pendiente de ejecución | Pendiente | Pendiente de ejecutar y registrar el resultado. |
+| propio_02 | Tengo 15 años, pero cumplo 16 antes de que empiece el curso. ¿Puedo inscribirme? | `needs_review`. No hay información suficiente para determinar si se permite la inscripción en estas condiciones. | `needs_review`. El sistema indicó que la documentación no especifica si se permite la inscripción cuando se cumplen los 16 años antes del comienzo del curso. | `inscripciones`. Archivo `resultados/resultados_completos.json`. | Resultado correcto. El sistema identificó la información faltante y no inventó una respuesta. |
+| propio_03 | ¿Cuántos lugares quedan disponibles para Programación Inicial? | `needs_review`. La base de conocimientos no informa la cantidad de lugares disponibles. | `needs_review`. El sistema indicó que la documentación no detalla cuántos lugares quedan disponibles. | `inscripciones`. Archivo `resultados/resultados_completos.json`. | Resultado correcto. El sistema reconoció que no cuenta con información sobre la disponibilidad de lugares. |
+| propio_04 | ¿Puedo realizar Herramientas Digitales y Seguridad Digital Cotidiana al mismo tiempo? | `needs_review`. No hay información publicada sobre la posibilidad de realizar ambos cursos simultáneamente. | `needs_review`. El sistema indicó que la documentación no informa si se pueden cursar ambas actividades al mismo tiempo. | `cursos`. Archivo `resultados/resultados_completos.json`. | Resultado correcto. El sistema identificó que la información no está disponible y derivó la consulta a revisión. |
