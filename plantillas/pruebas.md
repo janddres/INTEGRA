@@ -4,15 +4,9 @@
 
 - **Versión de n8n:** 2.46.5.
 - **Modelo:** gemini-3.5-flash-lite.
-<<<<<<< HEAD
-- **Fecha de ejecución:** 10/12/2026
-- **Comando utilizado:** pendiente de registrar.
-- **Copia de datos:** Se utilizará una copia del conjunto de consultas para realizar las pruebas.
-=======
 - **Fecha de ejecución:** 11/12/2026.
 - **Comando utilizado:** `py main.py`
 - **Copia de datos:** Se utilizará una copia del conjunto de consultas para realizar las pruebas, evitando modificar los archivos originales.
->>>>>>> origin/Nabila1
 - **Procedimiento:** ejecutar el procesador de Python con las consultas de prueba, verificar las respuestas recibidas desde n8n y comprobar que los resultados se guarden correctamente en el archivo de estado. Repetir la ejecución para comprobar que no se envíen nuevamente las consultas ya resueltas o derivadas a revisión.
 
 No registrar claves ni contraseñas.
