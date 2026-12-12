@@ -81,24 +81,24 @@ Evidencia: commit [99d23d0](https://github.com/janddres/SIGC/commit/99d23d0) (wo
 
 - **Fecha y participantes**: 09/12/2026 al 11/12/2026 - Nabila
 - **Propósito de la sesión**: Avance en las pruebas.
-- **Cambios realizados y evidencia asociada**: Preparé y ejecuté las 12 consultas iniciales del procesador Python, registrando los resultados en docs/pruebas.md. También organicé los resultados obtenidos: 8 consultas quedaron en estado resolved y 4 en needs_review. Incorporé 12 consultas adicionales para futuras pruebas, identificadas desde consulta_013 hasta consulta_024.
-- **Dificultades y cómo se investigaron**: Durante la primera ejecución tuve que corregir la configuración del workflow de n8n para que recibiera correctamente los bloques de consultas. También detecté que, al ejecutar nuevamente `py main.py`, se volvían a enviar las 12 consultas ya procesadas. Se identificó que faltaba corregir la persistencia de los estados y se lo comuniqué a Andrés.
-- **Respuestas no fundamentadas**: Aclaré que el sistema depende de la información de `knowledge/knowledge_base.md` y que no debe inventar datos cuando la documentación no contiene información suficiente.
-- **Decisiones de derivación**: Registré que las consultas 009, 010, 011 y 012 fueron derivadas correctamente a revisión humana y que no se detectaron derivaciones incorrectas en esos 12 casos.
-- **Uso de IA o ayuda externa y cómo se verificó**: (completar Nabila)
-- **Material generado que se corrigió o descartó y motivo**: (completar Nabila)
-- **Próximos pasos y responsables**: (completar Nabila)
+- **Cambios realizados y evidencia asociada**: Preparé los casos de prueba iniciales y organicé las consultas adicionales, identificadas desde consulta_013 hasta consulta_024, para realizar nuevas pruebas. También colaboré con el registro y la revisión de los resultados obtenidos: 8 consultas quedaron en estado resolved y 4 en needs_review. Evidencia: commit [d2f3a97](https://github.com/janddres/SIGC/commit/d2f3a977a847446d58b715988e88ace52d513980)
+- **Dificultades y cómo se investigaron**:  Durante las primeras pruebas se detectó que las consultas ya procesadas volvían a enviarse al ejecutar nuevamente el procesador. Se comunicó esta situación a Andrés para revisar la persistencia de los estados. Posteriormente, se incorporaron validaciones para evitar el reenvío de consultas ya respondidas.
+- **Respuestas no fundamentadas**: Se tuvo en cuenta que las respuestas del sistema deben basarse en la información disponible en knowledge/knowledge_base.md, evitando inventar datos cuando la documentación no contiene información suficiente.
+- **Decisiones de derivación**: Se consideró necesario derivar a revisión humana aquellas consultas que no podían responderse con suficiente seguridad utilizando la información disponible en la base de conocimiento. En las pruebas iniciales, esta situación se presentó en los casos 009, 010, 011 y 012.
+- **Uso de IA o ayuda externa y cómo se verificó**: Utilicé IA como apoyo para organizar las consultas de prueba, revisar los resultados y mejorar la redacción del registro. La información se verificó comparando las respuestas obtenidas con la base de conocimiento y los resultados del procesador.
+- **Material generado que se corrigió o descartó y motivo**: Se identificó un problema con la persistencia de los estados, ya que las consultas procesadas volvían a enviarse al ejecutar nuevamente el procesador. Se informó esta situación a Andrés para su revisión.
+- **Próximos pasos y responsables**: Continuar con las pruebas adicionales y actualizar el registro de resultados. 
 
 
 
 - **Fecha y participantes**: 09/12/2026 al 11/12/2026 - Andrés
-- **Propósito de la sesión**: (¿En qué trabajaste estos días? Por ejemplo: avanzar con el procesador Python)
-- **Cambios realizados y evidencia asociada**: (¿Qué funciones agregaste o cambiaste? Poné los commits con link, por ejemplo [abc1234](https://github.com/janddres/SIGC/commit/abc1234))
-- **Decisiones y motivos**: (¿Qué decidiste y por qué? Por ejemplo: cómo se guarda el estado, cuándo se considera una respuesta inválida, qué pasa con las consultas vacías)
-- **Dificultades y cómo se investigaron**: (¿Qué no funcionó y cómo lo resolviste? Por ejemplo: la persistencia que reenviaba las 12 consultas, según avisó Nabila)
-- **Uso de IA o ayuda externa y cómo se verificó**: (¿Usaste IA? ¿Para qué parte del código y cómo comprobaste que funcionaba? Si no, "No se utilizó IA")
-- **Material generado que se corrigió o descartó y motivo**: (¿Algo que hiciste y después cambiaste o borraste? ¿Por qué?)
-- **Próximos pasos y responsables**: (¿Qué te falta? Por ejemplo: integrar con el workflow de Agostina, renombrar main.py a processor.py, pruebas técnicas)
+- **Propósito de la sesión**: Cambios en el procesador
+- **Cambios realizados y evidencia asociada**: Cambio en la estructura, se incorpora el archivo config.json, se sustituyó main por processor y n8nClient por http_client, se crearon validaciones para no enviar nuevamente preguntas ya respondidas.
+- **Decisiones y motivos**: Se decide integrar config.json para permitir mayor escalabilidad al producto, los otros cambios obedecen a consignas del proyecto.
+- **Dificultades y cómo se investigaron**: Se identificó un problema con la persistencia de los estados, ya que las consultas que ya habían sido procesadas volvían a enviarse al ejecutar nuevamente el procesador. A partir de este problema, se incorporaron validaciones para evitar el reenvío de consultas ya respondidas.
+- **Uso de IA o ayuda externa y cómo se verificó**: Se consulta a IA la incorporación de mas elementos a config.json, se incorpora el tamaño del lote de preguntas.
+- **Material generado que se corrigió o descartó y motivo**: Se generó config.json, se corrigió processor y http_client
+- **Próximos pasos y responsables**: Verificar funcionamiento y analizar mejoras
 
 
 
@@ -106,10 +106,10 @@ ________________________________________________________________________________
 
 
 - **Fecha y participantes**: 11/12/2026 - Nabila, Andrés y Agostina
-- **Propósito de la sesión**: Principalmente la puesta a punto en equipo de los avances particulares. Chequear el flujo funcionando, analizar tareas pendientes y realizar una nueva división en caso de ser necesario.
+- **Propósito de la sesión**: Principalmente la puesta a punto en equipo de los avances particulares. Chequear el flujo funcionando, analizar tareas pendientes y realizar una nueva división en caso de ser necesario. 
 - **Cambios realizados y evidencia asociada**:
 - **Decisiones y motivos**:
-- **Dificultades y cómo se investigaron**:
+- **Dificultades y cómo se investigaron**: 
 - **Uso de IA o ayuda externa y cómo se verificó**:
 - **Material generado que se corrigió o descartó y motivo**:
 - **Próximos pasos y responsables**:
