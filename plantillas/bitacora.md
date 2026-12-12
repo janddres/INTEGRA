@@ -91,7 +91,6 @@ Evidencia: commit [99d23d0](https://github.com/janddres/SIGC/commit/99d23d0) (wo
 - **Próximos pasos y responsables**: Continuar con las pruebas adicionales y actualizar el registro de resultados. 
 
 
-
 - **Fecha y participantes**: 09/12/2026 al 11/12/2026 - Andrés
 - **Propósito de la sesión**: Cambios en el procesador
 - **Cambios realizados y evidencia asociada**: Cambio en la estructura, se incorpora el archivo config.json, se sustituyó main por processor y n8nClient por http_client, se crearon validaciones para no enviar nuevamente preguntas ya respondidas.
