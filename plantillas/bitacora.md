@@ -45,6 +45,7 @@ El nombre SIGC se decice para el proyecto, el grupo en sí se llama INTEGRA que 
 - **Cambios realizados y evidencia asociada**:
     - Andrés: código inicial del procesador y bitácora ([68738a0](https://github.com/janddres/SIGC/commit/68738a0), [6b23a00](https://github.com/janddres/SIGC/commit/6b23a00)), separación de sesiones en la bitácora ([645f7a8](https://github.com/janddres/SIGC/commit/645f7a8)), reorganización de objetos Python ([5751a57](https://github.com/janddres/SIGC/commit/5751a57)), consultas adicionales en inbox ([1722c9c](https://github.com/janddres/SIGC/commit/1722c9c)) y unión de su rama a main ([0394bfa](https://github.com/janddres/SIGC/commit/0394bfa)).
     - Agostina: documentación inicial, diseño y bitácora ([d765fb7](https://github.com/janddres/SIGC/commit/d765fb7)).
+    - Nabila: comenzó a completar la tabla de registro de pruebas, incorporando nuevas preguntas, identificadores y resultados esperados. Este avance se realizó inicialmente en su repositorio personal y luego se trasladó al repositorio grupal ([`538eb67`](https://github.com/Nabila-Barea/SIGC/commit/538eb675c7a7d60d0e6d931856d0f37721c32e41)).
 - **Decisiones y motivos**: Se decide distribuir las actividades de la siguiente manera: 
     - Agostina: workflow de n8n y prompt de Gemini, Testing: andrés
     - Andrés: Procesador Python y pruebas técnicas, Testing: Nabila
