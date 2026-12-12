@@ -6,7 +6,7 @@
             "id": "consulta_001",
             "category": "cursos",
             "status": "resolved",
-            "answer": "No, no se requieren conocimientos previos de programación para inscribirse en Programación Inicial.",
+            "answer": "No, el curso de Programación Inicial no requiere conocimientos previos de programación.",
             "reason": null,
             "sources": [
                 "cursos"
@@ -46,7 +46,7 @@
             "id": "consulta_005",
             "category": "certificaciones",
             "status": "resolved",
-            "answer": "Para recibir la constancia digital de participación, los estudiantes deben completar al menos el 80% de las actividades obligatorias y entregar el proyecto final. La constancia se envía en formato PDF dentro de las dos semanas siguientes a la finalización del curso.",
+            "answer": "Los estudiantes que completan al menos el 80% de las actividades obligatorias y entregan el proyecto final reciben una constancia digital de participación, la cual se envía en formato PDF dentro de las dos semanas siguientes a la finalización del curso.",
             "reason": null,
             "sources": [
                 "certificaciones"
@@ -56,7 +56,7 @@
             "id": "consulta_006",
             "category": "institucion",
             "status": "resolved",
-            "answer": "La atención administrativa se realiza exclusivamente por correo electrónico a consultas@centrohorizonte.example.",
+            "answer": "La atención administrativa del Centro Horizonte se realiza exclusivamente por correo electrónico a consultas@centrohorizonte.example.",
             "reason": null,
             "sources": [
                 "institucion"
@@ -64,9 +64,9 @@
         },
         {
             "id": "consulta_007",
-            "category": "cursos",
+            "category": "horarios",
             "status": "resolved",
-            "answer": "Para Programación Inicial no se solicita experiencia previa. Las clases se reúnen los martes y jueves de 19:00 a 21:00, hora de Uruguay.",
+            "answer": "Para Programación Inicial no se solicita experiencia previa. El curso comienza el 9 de marzo de 2027 y se reúne los martes y jueves de 19:00 a 21:00, hora de Uruguay.",
             "reason": null,
             "sources": [
                 "inscripciones",
@@ -77,7 +77,7 @@
             "id": "consulta_008",
             "category": "cursos",
             "status": "resolved",
-            "answer": "Sí, Programación Inicial es gratuito. Los estudiantes que completan al menos el 80% de las actividades obligatorias y entregan el proyecto final reciben una constancia digital de participación en formato PDF.",
+            "answer": "Sí, Programación Inicial es gratuito. Los estudiantes que completan al menos el 80% de las actividades obligatorias y entregan el proyecto final reciben una constancia digital de participación en formato PDF dentro de las dos semanas siguientes a la finalización del curso.",
             "reason": null,
             "sources": [
                 "cursos",
@@ -89,11 +89,11 @@
             "category": "inscripciones",
             "status": "needs_review",
             "answer": null,
-            "reason": "La consulta incluye dos preguntas: sobre la edad (que se puede responder afirmativamente porque piden al menos 16 años) y sobre cursos presenciales en enero de 2027. La documentación indica que no hay información publicada sobre cursos presenciales para el verano y que no hay fechas de inicio anunciadas para enero de 2027, lo cual requiere revisión sobre esa parte.",
+            "reason": "La documentación no contiene información sobre fechas de inicio anunciadas para enero de 2027.",
             "sources": [
                 "inscripciones",
-                "cursos",
-                "calendario"
+                "calendario",
+                "cursos"
             ]
         },
         {
@@ -111,7 +111,7 @@
             "category": "cursos",
             "status": "needs_review",
             "answer": null,
-            "reason": "La documentación indica que no hay información publicada sobre cursos en modalidad presencial para el verano, por lo que no es posible afirmar si habrá o no cursos presenciales en enero de 2027.",
+            "reason": "La documentación indica que no hay información publicada sobre cursos en modalidad presencial para el verano ni fechas de inicio anunciadas para enero de 2027.",
             "sources": [
                 "cursos",
                 "calendario"
@@ -122,7 +122,7 @@
             "category": "cursos",
             "status": "needs_review",
             "answer": null,
-            "reason": "La consulta es ambigua porque no especifica a qué curso se refiere (Programación Inicial, Herramientas Digitales o Seguridad Digital Cotidiana).",
+            "reason": "La consulta es ambigua porque no especifica a cuál de todos los cursos de la institución se refiere.",
             "sources": []
         }
     ]

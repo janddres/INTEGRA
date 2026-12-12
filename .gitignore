@@ -1,7 +1,7 @@
 src/knowledgebase.py
 .env
 .env.*
-config.json
+#config.json
 data/*.json
 !data/.gitkeep
 *.pyc
