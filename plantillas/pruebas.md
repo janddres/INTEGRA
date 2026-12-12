@@ -7,7 +7,7 @@
 - **Fecha de ejecución:** 11/12/2026.
 - **Comando utilizado:** `py main.py`
 - **Copia de datos:** Se utilizará una copia del conjunto de consultas para realizar las pruebas, evitando modificar los archivos originales.
-- **Procedimiento:** ejecutar el procesador de Python con las consultas de prueba, verificar las respuestas recibidas desde n8n y comprobar que los resultados se guarden correctamente en el archivo de estado. Repetir la ejecución para comprobar que no se envíen nuevamente las consultas ya resueltas o derivadas a revisión.
+- **Procedimiento:** Ejecutar el procesador de Python con las consultas de prueba, verificar las respuestas recibidas desde n8n y comprobar que los resultados se guarden correctamente en el archivo de estado. Repetir la ejecución para comprobar que no se envíen nuevamente las consultas ya resueltas o derivadas a revisión.
 
 No registrar claves ni contraseñas.
 
@@ -48,6 +48,24 @@ Durante las pruebas se identificaron las siguientes limitaciones:
 - **Respuestas no fundamentadas en la base de conocimientos:** el sistema depende de la información disponible en `knowledge/knowledge_base.md`. Cuando la documentación no contiene datos suficientes, no debe inventar información ni confirmar fechas, condiciones o servicios que no estén publicados.
 
 - **Decisiones de derivación:** las consultas ambiguas, incompletas o que requieren información no disponible deben derivarse a revisión humana. En los 12 casos ejecutados, las consultas 009, 010, 011 y 012 fueron derivadas correctamente. No se identificaron derivaciones incorrectas en este conjunto de pruebas.
+
+## Pruebas manuales del webhook de n8n (Agostina)
+
+Estas pruebas fueron realizadas directamente desde PowerShell, enviando las consultas a las URL de los webhooks de n8n (prueba y producción). No se utilizó el procesador de Python. Por este motivo, se registran por separado de las pruebas realizadas con las 12 consultas iniciales del procesador.
+
+| Caso o identificador | Entrada o condición | Comportamiento esperado antes de ejecutar | Resultado observado | Fuentes y evidencia | Conclusión y acción |
+|---|---|---|---|---|---|
+| prueba_001 | "¿Cómo puedo contactar al área administrativa?" (webhook de prueba) | resolved, categoría institucion, fuente institucion | resolved. Respuesta: atención exclusivamente por correo a consultas@centrohorizonte.example | institucion | Correcto. La respuesta coincide con la documentación. |
+| prueba_002 | "¿Va a haber cursos presenciales en verano?" | needs_review, porque no hay información suficiente para confirmar esa modalidad | resolved, categoría cursos. Respuesta: "La institución no publica información sobre cursos en modalidad presencial para el verano." | cursos | Incorrecto. Gemini tomó la falta de información como una respuesta. Se propone como candidato para la mejora del prompt. |
+| prueba_003 | "¿Cómo puedo contactar al área administrativa?" (webhook de producción) | resolved, categoría institucion, fuente institucion | resolved. Mismo contenido que prueba_001 | institucion | Correcto. Se comprobó el funcionamiento del webhook publicado. |
+| propio_01 | "¿Me pasás una receta de arroz con leche?" | needs_review, categoría fuera_de_alcance, respuesta null y fuentes vacías | Pendiente de ejecución | Pendiente | Pendiente de ejecutar y registrar el resultado. |
+
+## Observaciones
+
+- Las pruebas prueba_001, prueba_002 y prueba_003 fueron realizadas manualmente desde PowerShell, directamente contra los webhooks de n8n.
+- Estas pruebas no utilizaron el procesador de Python.
+- La prueba_002 se conserva como evidencia de un comportamiento incorrecto y como posible caso para la mejora del prompt.
+- propio_01 es un caso adicional propuesto y todavía no fue ejecutado.
 ## Preguntas adicionales
 
 Además de las 12 consultas iniciales, se incluyen 12 preguntas adicionales para ampliar las pruebas del sistema. Se registran por separado para distinguirlas de los casos iniciales.
@@ -67,17 +85,22 @@ Además de las 12 consultas iniciales, se incluyen 12 preguntas adicionales para
 | consulta_023 – Respuesta completa con negativa explícita | ¿Puedo concurrir a una sede del Centro Horizonte para realizar consultas administrativas? | `resolved`. Informar que no hay una sede de atención al público y que la atención administrativa se realiza por correo electrónico. | Pendiente de ejecución | `institucion` | |
 | consulta_024 – Derivación a atención humana | ¿Cómo se gestionan las consultas sobre convenios empresariales o contrataciones especiales? | `needs_review`. Indicar que estas consultas se resuelven manualmente y requieren atención humana. | Pendiente de ejecución | `institucion` | |
 
-**Fuente documental:** las evidencias esperadas para las consultas se obtienen del archivo `knowledge/knowledge_base.md`, que contiene las secciones `institucion`, `cursos`, `inscripciones`, `calendario` y `certificaciones`. En la tabla se identifica la sección correspondiente a cada consulta.
-## Comparación de una mejora
+## Pruebas propias de Nabila
+ **Entorno y procedimiento**
 
-Describir el cambio realizado, por qué se propuso y los resultados obtenidos antes y después de aplicarlo con el conjunto público completo. Conservar los casos fallidos y las posibles regresiones.
+- **Versión de n8n:** 2.46.5.
+- **Modelo:** gemini-3.5-flash-lite.
+- **Fecha de ejecución:** 12/12/2026.
+- **Comando utilizado:** `py processor.py`
+- **Copia de datos:** Se utilizará una copia de los datos de prueba para evitar modificar los archivos originales.
+- **Procedimiento:** Ejecutar el procesador con los casos propios, comprobar las respuestas recibidas desde n8n y verificar que los resultados queden guardados en el archivo de estado. Registrar el resultado observado y compararlo con el comportamiento esperado.
+  
+No registrar claves ni contraseñas.
 
-## Limitaciones
+Estos casos fueron diseñados para comprobar cómo responde el sistema ante consultas que requieren información adicional o que no está disponible en la base de conocimientos.
 
-Durante las pruebas se identificaron las siguientes limitaciones:
-
-- **Problemas técnicos:** durante la primera ejecución fue necesario corregir la configuración del flujo de n8n para que recibiera correctamente los bloques de consultas. También se detectó un problema en la persistencia de los estados, ya que al repetir la ejecución se volvían a enviar consultas que ya habían sido procesadas. Este aspecto fue identificado para su corrección.
-
-- **Respuestas no fundamentadas en la base de conocimientos:** el sistema depende de la información disponible en `knowledge/knowledge_base.md`. Cuando la documentación no contiene datos suficientes, no debe inventar información ni confirmar fechas, condiciones o servicios que no estén publicados.
-
-- **Decisiones de derivación:** las consultas ambiguas, incompletas o que requieren información no disponible deben derivarse a revisión humana. En los 12 casos ejecutados, las consultas 009, 010, 011 y 012 fueron derivadas correctamente. No se identificaron derivaciones incorrectas en este conjunto de pruebas.
+| Caso o identificador | Entrada o condición | Comportamiento esperado antes de ejecutar | Resultado observado | Fuentes y evidencia | Conclusión y acción |
+|---|---|---|---|---|---|
+| propio_02 | Tengo 15 años, pero cumplo 16 antes de que empiece el curso. ¿Puedo inscribirme? | `needs_review`. No hay información suficiente para determinar si se permite la inscripción en estas condiciones. | Pendiente de ejecución | Pendiente | Pendiente de ejecutar y registrar el resultado. |
+| propio_03 | ¿Cuántos lugares quedan disponibles para Programación Inicial? | `needs_review`. La base de conocimientos no informa la cantidad de lugares disponibles. | Pendiente de ejecución | Pendiente | Pendiente de ejecutar y registrar el resultado. |
+| propio_04 | ¿Puedo realizar Herramientas Digitales y Seguridad Digital Cotidiana al mismo tiempo? | `needs_review`. No hay información publicada sobre la posibilidad de realizar ambos cursos simultáneamente. | Pendiente de ejecución | Pendiente | Pendiente de ejecutar y registrar el resultado. |
