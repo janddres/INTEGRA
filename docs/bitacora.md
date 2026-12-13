@@ -158,6 +158,6 @@ __________________________________________________________________
 - **Decisiones y motivos**:
     - Por el momento no hay argumentos tecnicos para utlizarla request teniendo en cuenta que requiere instalación y urllib esta incluida en python.
 - **Dificultades y cómo se investigaron**: Revisión de codigo para verificar duplicaciones de validaciones.
-- **Uso de IA o ayuda externa y cómo se verificó**: Se consulta posibles validaciones duplicadas, luego de la modificación se resliza testind e funcionamiento.
+- **Uso de IA o ayuda externa y cómo se verificó**: Se consulta posibles validaciones duplicadas, luego de la modificación se realiza testing de funcionamiento.
 - **Material generado que se corrigió o descartó y motivo**: Cambio en codigo de processor y http_client
-- **Próximos pasos y responsables**: Realizar testing de los cambios y avanzar el mejoras
+- **Próximos pasos y responsables**: Realizar testing con mas preguntas y avanzar en mejoras
