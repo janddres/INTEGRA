@@ -127,3 +127,22 @@ ________________________________________________________________________________
 - **Uso de IA o ayuda externa y cómo se verificó**: Se utilizó IA como apoyo para organizar las pruebas y redactar la documentación. Los resultados se verificaron consultando el archivo `resultados/resultados_completos.json` y comparándolos con la información de la base de conocimientos.
 - **Material generado que se corrigió o descartó y motivo**: Se registraron las diferencias encontradas en `consulta_013`, que fue clasificada como `resolved` cuando se esperaba `needs_review`, y en `consulta_016`, cuya respuesta no incluyó todos los requisitos esperados.
 - **Próximos pasos y responsables**: Esperar la finalización de mejoras y volver a ejecutar las 12 consultas públicas para comparar los resultados antes y después del cambio. También continuar trabajando en la presentación del proyecto en Canva.
+
+
+__________________________________________________________________
+
+- **Fecha y participantes**: 12/12/2026 al 13/12/2026 - Agostina
+- **Propósito de la sesión**: Incorporar al workflow por lotes un filtro de seguridad sugerido por los profesores, y evaluarlo con pruebas antes y después.
+- **Cambios realizados y evidencia asociada**:
+    - Se agregó al nodo Code in JavaScript2 una revisión de cada consulta: lista negra de frases de manipulación (inyección de prompt), detección de datos personales (cédula y tarjeta) y largo máximo de 1000 caracteres.
+    - Se agregó un nodo Filter ("Filtro de seguridad") que solo deja pasar a Gemini las consultas permitidas.
+    - Se modificó el nodo Code in JavaScript final para responder las consultas bloqueadas como needs_review, sin usar Gemini, manteniendo el orden del lote.
+    - Se eliminaron dos nodos sueltos que no se ejecutaban.
+    - Workflow publicado y exportado. Evidencia: commit [COMPLETAR](https://github.com/janddres/SIGC/commit/COMPLETAR).
+- **Decisiones y motivos**:
+    - Se eligió un filtro dentro de n8n porque no requiere instalar nada, respeta el uso de la biblioteca estándar en Python y se puede explicar fácilmente.
+    - Se descartaron Laya y Jev: Jev es un servicio pago y Laya necesita instalación y entrenamiento.
+- **Dificultades y cómo se investigaron**: El workflow pasó a recibir lotes de consultas, así que el filtro tuvo que revisar cada consulta del lote por separado y volver a juntar las respuestas en el mismo orden.
+- **Uso de IA o ayuda externa y cómo se verificó**: Se usó Claude como guía para el diseño del filtro y el código de los nodos. Se verificó con pruebas: un lote con una consulta normal y una maliciosa, y un lote con cuatro consultas maliciosas.
+- **Material generado que se corrigió o descartó y motivo**: Se evaluó usar solo la lista negra, pero se agregaron la detección de datos personales y el largo máximo para proteger también la privacidad.
+- **Próximos pasos y responsables**: Correr las 12 consultas públicas con el filtro activo para comprobar que no bloquea preguntas normales (equipo).
