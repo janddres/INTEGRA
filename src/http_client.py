@@ -3,40 +3,60 @@
 
 """Funciones para la comunicación con n8n."""
 
-# Biblioteca de Python que permite realizar solicitudes HTTP
-import requests
+import json
+from http.client import HTTPException
+from urllib import error, request
 
 
-def call_n8n(webhook_url, datos):
+class WebhookError(Exception):
+    """Fallo técnico del Webhook o respuesta que no contiene un objeto JSON."""
+
+
+def call_n8n(webhook_url, datos, timeout=120):
     """
     Envía las consultas a n8n y devuelve la respuesta recibida.
     """
 
-    respuesta = requests.post(
-        webhook_url,
-        json=datos,
-        timeout=120
-    )
-
-    # Comprueba que la petición HTTP finalizó correctamente.
-    respuesta.raise_for_status()
-
-    # Comprueba que exista contenido.
-    if not respuesta.text.strip():
-        raise ValueError("n8n devolvió una respuesta vacía.")
-
-    # Transforma el JSON recibido en una estructura de Python.
-    try:
-        resultado = respuesta.json()
-    except ValueError:
-        raise ValueError("n8n no devolvió un JSON válido.")
-
-    # Comprueba que la respuesta sea un diccionario.
-    if not isinstance(resultado, dict):
-        raise ValueError("La respuesta de n8n no tiene el formato esperado.")
-
     # Calcula cuántas consultas estamos enviando a n8n en el bloque actual
     cantidad_enviada = len(datos["consultas"])
+
+    # Convierte los datos a formato JSON para enviarlos mediante HTTP
+    data = json.dumps(datos, ensure_ascii=False).encode("utf-8")
+
+    req = request.Request(
+        webhook_url,
+        data=data,
+        headers={
+            "Content-Type": "application/json",
+            "Accept": "application/json"
+        },
+        method="POST",
+    )
+
+    # Intenta establecer la comunicación con n8n
+    try:
+        with request.urlopen(req, timeout=timeout) as response:
+            body = response.read().decode("utf-8")
+
+    except error.HTTPError as exc:
+        status = exc.code
+        exc.close()
+        raise WebhookError(f"El Webhook devolvió HTTP {status}") from exc
+
+    except (error.URLError, OSError, UnicodeError, HTTPException) as exc:
+        raise WebhookError(
+            f"No se pudo leer la respuesta del Webhook: {exc}"
+        ) from exc
+
+    # Transforma el JSON recibido en una estructura de Python
+    try:
+        resultado = json.loads(body)
+    except json.JSONDecodeError as exc:
+        raise WebhookError("El Webhook devolvió JSON inválido") from exc
+
+    # Comprueba que la respuesta sea un diccionario
+    if not isinstance(resultado, dict):
+        raise WebhookError("La respuesta del Webhook no tiene el formato esperado.")
 
     # Comprueba que el número de lote que devuelve n8n sea el mismo que Python le envió
     if resultado.get("lote") != datos["lote"]:
