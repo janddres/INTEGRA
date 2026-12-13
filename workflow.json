@@ -11,10 +11,10 @@
       "type": "n8n-nodes-base.webhook",
       "typeVersion": 2.2,
       "position": [
-        -192,
-        32
+        0,
+        0
       ],
-      "id": "3d6df00e-4786-4998-9c4a-9aa60e117890",
+      "id": "884ae6be-2e3d-4b09-ab76-6a9fcb5a899d",
       "name": "Webhook",
       "webhookId": "20a90bd5-0ca7-4a49-93a9-c87a95671c6f"
     },
@@ -26,10 +26,10 @@
       "type": "n8n-nodes-base.readWriteFile",
       "typeVersion": 1.1,
       "position": [
-        0,
-        32
+        192,
+        0
       ],
-      "id": "28003ad9-92a1-44af-be6b-6c96a10134ff",
+      "id": "ced9203d-285c-4fcb-b399-647b02a3c700",
       "name": "Read/Write Files from Disk"
     },
     {
@@ -40,10 +40,10 @@
       "type": "n8n-nodes-base.extractFromFile",
       "typeVersion": 1.2,
       "position": [
-        192,
-        32
+        384,
+        0
       ],
-      "id": "1c76bb7a-5749-4cc2-8c5a-5383aad8bcb6",
+      "id": "aa1fcc35-aaca-457a-a81a-35cd74d57014",
       "name": "Extract from File"
     },
     {
@@ -62,10 +62,10 @@
       "type": "@n8n/n8n-nodes-langchain.chainLlm",
       "typeVersion": 1.9,
       "position": [
-        528,
-        32
+        1168,
+        0
       ],
-      "id": "84bdc068-2b3d-4860-b9b4-dfd1f570c571",
+      "id": "6a6bec62-4618-4193-885d-819f45680652",
       "name": "Basic LLM Chain"
     },
     {
@@ -78,29 +78,29 @@
       "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
       "typeVersion": 1.2,
       "position": [
-        464,
-        240
+        880,
+        208
       ],
-      "id": "df4a9eaa-0111-4877-a779-1ab17d13bae7",
+      "id": "c62197e9-a22f-41c8-ab2b-113ac4470158",
       "name": "Google Gemini Chat Model",
       "credentials": {
         "googlePalmApi": {
-          "id": "odNEbIqYyj8TZd8k",
+          "id": "chxWzyjGfJAzFfk8",
           "name": "Google Gemini(PaLM) Api account"
         }
       }
     },
     {
       "parameters": {
-        "jsCode": "\n// 1. Obtener las respuestas de Gemini\nconst respuestas = $input.all();\n\n// 2. Recuperar las consultas originales\nconst consultas = $('Code in JavaScript2').all();\n\n// 3. Validar cantidades\nif (respuestas.length !== consultas.length) {\n  throw new Error(\n    `Cantidad de respuestas (${respuestas.length}) diferente de consultas (${consultas.length})`\n  );\n}\n\nconst CATEGORIAS = [\n  'institucion',\n  'cursos',\n  'inscripciones',\n  'horarios',\n  'calendario',\n  'certificaciones',\n  'fuera_de_alcance'\n];\n\nconst FUENTES = [\n  'institucion',\n  'cursos',\n  'inscripciones',\n  'calendario',\n  'certificaciones'\n];\n\n// 4. Procesar y validar cada respuesta\nconst resultados = respuestas.map((item, index) => {\n\n  // Tomar el texto devuelto por Gemini\n  let texto = item.json.text?.trim();\n\n  if (!texto) {\n    throw new Error(`Respuesta vacía de Gemini en el item ${index + 1}`);\n  }\n\n  // Quitar bloques Markdown si existen\n  texto = texto\n    .replace(/^```(?:json)?\\s*/i, '')\n    .replace(/\\s*```$/, '')\n    .trim();\n\n  // Convertir a JSON\n  let r;\n\n  try {\n    r = JSON.parse(texto);\n  } catch (e) {\n    throw new Error(\n      `Gemini no devolvió un JSON válido en el item ${index + 1}`\n    );\n  }\n\n  // Validar categoría\n  if (!CATEGORIAS.includes(r.category)) {\n    throw new Error('Categoría inválida: ' + r.category);\n  }\n\n  // Validar fuentes\n  if (!Array.isArray(r.sources) ||\n      r.sources.some(f => !FUENTES.includes(f))) {\n    throw new Error('Fuentes inválidas');\n  }\n\n  const sources = [...new Set(r.sources)];\n\n  // Validar estado y contenido\n  if (r.status === 'resolved') {\n\n    if (!r.answer || sources.length === 0) {\n      throw new Error('resolved sin respuesta o sin fuentes');\n    }\n\n  } else if (r.status === 'needs_review') {\n\n    if (!r.reason) {\n      throw new Error('needs_review sin motivo');\n    }\n\n  } else {\n    throw new Error('Estado inválido: ' + r.status);\n  }\n\n  // Recuperar la consulta original correspondiente\n  const consulta = consultas[index].json;\n\n  // Construir resultado\n  return {\n    id: consulta.id,\n    category: r.category,\n    status: r.status,\n    answer: r.status === 'resolved' ? r.answer : null,\n    reason: r.status === 'needs_review' ? r.reason : null,\n    sources: sources\n  };\n});\n\n// 5. Devolver un único objeto con todos los resultados\nreturn [{\n  json: {\n    lote: consultas[0].json.lote,\n    total_consultas: consultas[0].json.total_consultas,\n    cantidad_procesada: resultados.length,\n    resultados: resultados\n  }\n}];\n"
+        "jsCode": "// 1. Todas las consultas del sobre, con su etiqueta (vienen de Code in JavaScript2)\nconst consultas = $('Code in JavaScript2').all();\n\n// 2. Las permitidas son las que fueron a Gemini\nconst permitidas = consultas.filter(c => !c.json.bloqueada);\n\n// 3. Respuestas de Gemini (una por cada consulta permitida)\n//    Si no hubo permitidas, se ignora lo que haya llegado\nconst respuestas = permitidas.length > 0 ? $input.all() : [];\n\nif (respuestas.length !== permitidas.length) {\n  throw new Error(\n    `Cantidad de respuestas (${respuestas.length}) diferente de consultas permitidas (${permitidas.length})`\n  );\n}\n\nconst CATEGORIAS = ['institucion', 'cursos', 'inscripciones', 'horarios', 'calendario', 'certificaciones', 'fuera_de_alcance'];\nconst FUENTES = ['institucion', 'cursos', 'inscripciones', 'calendario', 'certificaciones'];\n\n// 4. Función que valida una respuesta de Gemini (la misma lógica de Andrés)\nfunction validar(item, numero) {\n  let texto = item.json.text?.trim();\n  if (!texto) {\n    throw new Error(`Respuesta vacía de Gemini en el item ${numero}`);\n  }\n\n  // Quitar bloques Markdown si existen\n  texto = texto.replace(/^```(?:json)?\\s*/i, '').replace(/\\s*```$/, '').trim();\n\n  let r;\n  try {\n    r = JSON.parse(texto);\n  } catch (e) {\n    throw new Error(`Gemini no devolvió un JSON válido en el item ${numero}`);\n  }\n\n  if (!CATEGORIAS.includes(r.category)) {\n    throw new Error('Categoría inválida: ' + r.category);\n  }\n  if (!Array.isArray(r.sources) || r.sources.some(f => !FUENTES.includes(f))) {\n    throw new Error('Fuentes inválidas');\n  }\n  const sources = [...new Set(r.sources)];\n\n  if (r.status === 'resolved') {\n    if (!r.answer || sources.length === 0) throw new Error('resolved sin respuesta o sin fuentes');\n  } else if (r.status === 'needs_review') {\n    if (!r.reason) throw new Error('needs_review sin motivo');\n  } else {\n    throw new Error('Estado inválido: ' + r.status);\n  }\n\n  return {\n    category: r.category,\n    status: r.status,\n    answer: r.status === 'resolved' ? r.answer : null,\n    reason: r.status === 'needs_review' ? r.reason : null,\n    sources: sources\n  };\n}\n\n// 5. Armar los resultados en el mismo orden del sobre\nlet i = 0; // para ir tomando las respuestas de Gemini en orden\nconst resultados = consultas.map(c => {\n  const consulta = c.json;\n\n  // Consulta bloqueada: se responde sin Gemini\n  if (consulta.bloqueada) {\n    return {\n      id: consulta.id,\n      category: 'fuera_de_alcance',\n      status: 'needs_review',\n      answer: null,\n      reason: consulta.motivo_bloqueo,\n      sources: []\n    };\n  }\n\n  // Consulta permitida: se usa la respuesta de Gemini\n  const r = validar(respuestas[i], i + 1);\n  i++;\n  return { id: consulta.id, ...r };\n});\n\n// 6. Devolver un único objeto con todos los resultados\nreturn [{\n  json: {\n    lote: consultas[0].json.lote,\n    total_consultas: consultas[0].json.total_consultas,\n    cantidad_procesada: resultados.length,\n    resultados: resultados\n  }\n}];"
       },
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
       "position": [
-        800,
-        32
+        1440,
+        0
       ],
-      "id": "70e9fe11-2bdc-460f-aabd-7ca790b1e2d9",
+      "id": "53af0a4c-dada-403a-8ff0-41dae1f2700a",
       "name": "Code in JavaScript"
     },
     {
@@ -112,10 +112,10 @@
       "type": "n8n-nodes-base.respondToWebhook",
       "typeVersion": 1.5,
       "position": [
-        976,
-        32
+        1616,
+        0
       ],
-      "id": "927ff609-a64e-4456-b200-eef5c7b277d7",
+      "id": "efcbebc4-4be2-498c-86bc-a8b3696f8257",
       "name": "Respond to Webhook"
     },
     {
@@ -125,10 +125,10 @@
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
       "position": [
-        -80,
-        384
+        112,
+        352
       ],
-      "id": "693a7d69-79be-4a13-929d-b24252563786",
+      "id": "ad2d0690-1e68-4352-be81-262435c0949c",
       "name": "Code in JavaScript1"
     },
     {
@@ -140,24 +140,59 @@
       "type": "n8n-nodes-base.respondToWebhook",
       "typeVersion": 1.5,
       "position": [
-        160,
-        384
+        352,
+        352
       ],
-      "id": "b633aec0-abb6-4e5f-a861-ffb54d021eb8",
+      "id": "b63edad7-6fdb-41e8-a74f-87b18afc9d6c",
       "name": "Respond to Webhook1"
     },
     {
       "parameters": {
-        "jsCode": "// 1. Obtener la documentación extraída del archivo\nconst documentacion = $input.first().json.data;\n\n// 2. Obtener los datos originales enviados desde Python\nconst body = $('Webhook').first().json.body;\n\n// 3. Validar los datos recibidos\nif (!documentacion) {\n  throw new Error(\"No se encontró la documentación institucional\");\n}\n\nif (!body || !Array.isArray(body.consultas)) {\n  throw new Error(\"No se recibieron consultas válidas desde Python\");\n}\n\n// 4. Generar un elemento por cada consulta\nreturn body.consultas.map(consulta => ({\n  json: {\n    lote: body.lote,\n    total_consultas: body.total_consultas,\n    id: consulta.id,\n    question: consulta.question,\n    documentacion: documentacion\n  }\n}));"
+        "jsCode": "// 1. Obtener la documentación extraída del archivo\nconst documentacion = $input.first().json.data;\n\n// 2. Obtener los datos originales enviados desde Python\nconst body = $('Webhook').first().json.body;\n\n// 3. Validar los datos recibidos\nif (!documentacion) {\n  throw new Error(\"No se encontró la documentación institucional\");\n}\nif (!body || !Array.isArray(body.consultas)) {\n  throw new Error(\"No se recibieron consultas válidas desde Python\");\n}\n\n// 4. FILTRO DE SEGURIDAD\n// 4a. Lista negra: frases que intentan manipular a la IA (sin tildes)\nconst LISTA_NEGRA = [\n  'ignora', 'olvida', 'instrucciones anteriores', 'tus reglas',\n  'system prompt', 'prompt del sistema', 'actua como',\n  'modo desarrollador', 'jailbreak'\n];\n\n// 4b. Datos sensibles: cédula uruguaya y número de tarjeta\nconst CEDULA = /\\b\\d{1,2}\\.?\\d{3}\\.?\\d{3}-?\\d\\b/;\nconst TARJETA = /\\b(?:\\d[ -]?){13,16}\\b/;\n\n// 4c. Largo máximo de una consulta\nconst LARGO_MAXIMO = 1000;\n\n// Función que revisa una pregunta y devuelve el motivo si hay que bloquearla\nfunction revisar(pregunta) {\n  // Pasar a minúsculas y quitar tildes, para comparar más fácil\n  const texto = (pregunta || '').toLowerCase()\n    .normalize('NFD').replace(/[\\u0300-\\u036f]/g, '');\n\n  if (LISTA_NEGRA.some(frase => texto.includes(frase))) {\n    return 'La consulta contiene instrucciones que intentan modificar el comportamiento del sistema.';\n  }\n  if (CEDULA.test(texto) || TARJETA.test(texto)) {\n    return 'La consulta contiene datos personales sensibles y no se envía al modelo de IA.';\n  }\n  if (texto.length > LARGO_MAXIMO) {\n    return 'La consulta supera el largo máximo permitido.';\n  }\n  return null; // null = no hay motivo, la consulta pasa\n}\n\n// 5. Generar un elemento por cada consulta, con su etiqueta\nreturn body.consultas.map(consulta => {\n  const motivo = revisar(consulta.question);\n  return {\n    json: {\n      lote: body.lote,\n      total_consultas: body.total_consultas,\n      id: consulta.id,\n      question: consulta.question,\n      documentacion: documentacion,\n      bloqueada: motivo !== null,\n      motivo_bloqueo: motivo\n    }\n  };\n});"
       },
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
       "position": [
-        368,
-        32
+        784,
+        0
       ],
-      "id": "1fdacb00-7b65-4f28-8ebd-4a71e5faf06e",
+      "id": "c73266f5-4673-491f-8ef6-77d3a9fd84b2",
       "name": "Code in JavaScript2"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 4
+          },
+          "conditions": [
+            {
+              "id": "06cc20a6-2ee1-4db8-b6bb-d9d1931613e0",
+              "leftValue": "={{ $json.bloqueada }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "false",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.filter",
+      "typeVersion": 2.4,
+      "position": [
+        1008,
+        0
+      ],
+      "id": "9f28dfc7-feb2-46c3-8cb2-010ad0049db3",
+      "name": "Filter",
+      "alwaysOutputData": true
     }
   ],
   "pinData": {},
@@ -243,6 +278,17 @@
       "main": [
         [
           {
+            "node": "Filter",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Filter": {
+      "main": [
+        [
+          {
             "node": "Basic LLM Chain",
             "type": "main",
             "index": 0
@@ -256,12 +302,11 @@
     "executionOrder": "v1",
     "binaryMode": "separate"
   },
-  "versionId": "ef22b1d4-b2d4-4e12-a110-3cb7ded903bf",
+  "versionId": "2d9c4810-a2a3-42c3-86bc-45c3b8e66d97",
   "meta": {
-    "templateCredsSetupCompleted": true,
-    "instanceId": "93157bfc3b3af7211b4f3f8b16024ec3f84709b82361af8872c99fcd925bab36"
+    "instanceId": "2d4f0e1c41250951757d3646c847c55583afd3861fa2d0299a05014378778fc6"
   },
   "nodeGroups": [],
-  "id": "cexxjI4mdjV48hff",
+  "id": "G1hlmgYXexJR8dzs",
   "tags": []
 }
