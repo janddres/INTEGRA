@@ -121,14 +121,15 @@ def main():
 
             # Comprueba que cada resultado corresponda a una consulta enviada
             ids_enviados = {q["id"] for q in bloque}
+            ids_recibidos = [r["id"] for r in nuevos_resultados]
 
-            for r in nuevos_resultados:
-                if (
-                    not isinstance(r, dict)
-                    or r.get("id") not in ids_enviados
-                    or r.get("status") not in ("resolved", "needs_review")
-                ):
-                    raise ValueError("n8n devolvió un resultado inválido.")
+            # Comprueba que no existan identificadores duplicados
+            if len(ids_recibidos) != len(set(ids_recibidos)):
+                raise ValueError("n8n devolvió identificadores duplicados.")
+
+            # Comprueba que se hayan recibido todos los identificadores enviados
+            if set(ids_recibidos) != ids_enviados:
+                raise ValueError("Los resultados recibidos no corresponden a las consultas enviadas.")
 
             # Se acumulan los resultados
             for r in nuevos_resultados:
