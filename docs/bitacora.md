@@ -147,6 +147,20 @@ __________________________________________________________________
 - **Material generado que se corrigió o descartó y motivo**: Se evaluó usar solo la lista negra, pero se agregaron la detección de datos personales y el largo máximo para proteger también la privacidad.
 - **Próximos pasos y responsables**: Correr las 12 consultas públicas con el filtro activo para comprobar que no bloquea preguntas normales (equipo).
 
+__________________________________________________________________
+
+
+- **Fecha y participantes**: 12/12/2026 al 13/12/2026 - Andrés
+- **Propósito de la sesión**: Se eliminas validaciones duplicada, se cambia la libreria de comunicación HTTP
+- **Cambios realizados y evidencia asociada**:
+    - Se eliminan 3 validación que estaban duplicadas en processor.py y http_client.py
+    - Se sustituye la biblioteca requeste por urllib par comunicaciés HTTP, si bien la biblioteca request es mas comomda y sencilla de utilizar para este proyecto no hay argumentos tecnicos para utlizarla teniendo en cuenta que requiere instalación y urllib esta incluida en python.
+- **Decisiones y motivos**:
+    - Por el momento no hay argumentos tecnicos para utlizarla request teniendo en cuenta que requiere instalación y urllib esta incluida en python.
+- **Dificultades y cómo se investigaron**: Revisión de codigo para verificar duplicaciones de validaciones.
+- **Uso de IA o ayuda externa y cómo se verificó**: Se consulta posibles validaciones duplicadas, luego de la modificación se realiza testing de funcionamiento.
+- **Material generado que se corrigió o descartó y motivo**: Cambio en codigo de processor y http_client
+- **Próximos pasos y responsables**: Realizar testing con mas preguntas y avanzar en mejoras
 
 __________________________________________________________________
 
