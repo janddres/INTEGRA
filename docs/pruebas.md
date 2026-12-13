@@ -120,6 +120,16 @@ Estos casos fueron diseñados para comprobar cómo responde el sistema ante cons
 | propio_03 | ¿Cuántos lugares quedan disponibles para Programación Inicial? | `needs_review`. La base de conocimientos no informa la cantidad de lugares disponibles. | `needs_review`. El sistema indicó que la documentación no detalla cuántos lugares quedan disponibles. | `inscripciones`. Archivo `resultados/resultados_completos.json`. | Resultado correcto. El sistema reconoció que no cuenta con información sobre la disponibilidad de lugares. |
 | propio_04 | ¿Puedo realizar Herramientas Digitales y Seguridad Digital Cotidiana al mismo tiempo? | `needs_review`. No hay información publicada sobre la posibilidad de realizar ambos cursos simultáneamente. | `needs_review`. El sistema indicó que la documentación no informa si se pueden cursar ambas actividades al mismo tiempo. | `cursos`. Archivo `resultados/resultados_completos.json`. | Resultado correcto. El sistema identificó que la información no está disponible y derivó la consulta a revisión. |
 
+### Nueva ejecución con el filtro de seguridad activo
+
+**Fecha de ejecución:** 13/12/2026.
+
+**Procedimiento:** Se ejecutó nuevamente el procesador con las 12 consultas originales, utilizando el workflow actualizado de n8n, que incluye el filtro de seguridad. Se verificó el historial de ejecuciones para comprobar que las consultas llegaran al workflow y pasaran por el nodo Filter.
+
+| **Caso** | **Entrada o condición** | **Resultado observado** | **Conclusión** |
+|---|---|---|---|
+| reejecucion_12_filtro | 12 consultas originales (`consulta_001` a `consulta_012`). | Se procesaron en dos bloques: uno de 10 consultas y otro de 2. Las 12 pasaron por el nodo Filter. El procesador registró 8 respuestas `resolved` y 4 `needs_review`, sin errores técnicos. | Correcto. Se comprobó que el workflow actualizado recibe las consultas y que el filtro permite continuar a las consultas normales. |
+
 ## Pruebas técnicas
 
 Se prepararon cinco pruebas para comprobar cómo responde el procesador ante distintas situaciones y verificar que maneje correctamente los errores.
