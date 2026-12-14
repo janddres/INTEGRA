@@ -184,3 +184,18 @@ Revisión entre pares: cada integrante trabaja en su propia rama y otro integran
 - **Uso de IA o ayuda externa y cómo se verificó**: Se usó Claude para revisar qué archivos sobraban o faltaban según la lista de entregables. Se verificó comparando con la consigna y revisando que el workflow no tuviera claves (`Select-String "AIza"`).
 - **Material generado que se corrigió o descartó y motivo**: Ninguno.
 - **Próximos pasos y responsables**: Completar diseño (Andrés: persistencia y errores), README y presentacion/README.md (Nabila). Prueba desde una copia limpia y ensayo de la defensa (todos).
+
+---
+
+- **Fecha y participantes**: 13/12/2026 - Andrés
+- **Propósito de la sesión**: Revisar y preparar la interfaz web, verificando el funcionamiento de Flask y la configuración del entorno de ejecución.
+- **Cambios realizados y evidencia asociada**:
+    - Se crea carpeta contendora de los archivos, se crean los objetos correspondientes.
+    - Se revisó la estructura de la aplicación web desarrollada con Python, Flask, HTML y CSS.
+    - Se verificaron las dependencias instaladas en el entorno virtual.
+- **Decisiones y motivos**: No incluir la carpeta venv en el repositorio, ya que cada integrante debe contar con su propio entorno virtual. Se utilizará requirements.txt para facilitar la instalación de las dependencias y un archivo BAT para simplificar el inicio de la aplicación.
+- **Dificultades y cómo se investigaron**: Se analiza las diferencia entre instalar Flask localemente o en un entorno.
+- **Uso de IA o ayuda externa y cómo se verificó**: Se utilizó IA para analizar la configuración del entorno virtual, las dependencias de Flask y la automatización del inicio de la aplicación.
+- **Material generado que se corrigió o descartó y motivo**: Se generan 3 objetos para la interfaz web y la capeta contenedores
+- Se descartó la posibilidad de incluir la carpeta venv en el repositorio, debido a que contiene dependencias específicas del entorno local.
+- **Próximos pasos y responsables**: Testing de interfaz en cada usuario y cambio de nombre a INTEGRA.
