@@ -100,11 +100,25 @@ Las consultas bloqueadas se responden como `needs_review` y `fuera_de_alcance`, 
 
 ### Persistencia
 
-_(Completar Andrés: cómo se guarda el estado en `resultados/resultados_completos.json`, cómo se evita reenviar consultas y cómo se reintentan las que quedaron en error.)_
+El estado se guarda en `resultados/resultados_completos.json` (ruta definida en `results_file` de `config.json`). Contiene el total de consultas, la cantidad procesada y la lista de resultados, cada uno identificado por su `id`.
+
+- Al iniciar, el procesador lee el archivo (si existe) y arma un índice de resultados por `id`.
+- Las consultas que ya están como `resolved` o `needs_review` no se vuelven a enviar.
+- Las que no tienen resultado, o quedaron en `error`, se envían en la siguiente ejecución. Así se reintentan sin repetir indefinidamente dentro de una misma ejecución.
+- El archivo se guarda después de cada lote correcto: si falla un lote posterior, los resultados anteriores se conservan.
+- Si la carpeta `resultados/` no existe, el procesador la crea. El archivo se genera en cada computadora y no se sube al repositorio.
 
 ### Errores
 
-_(Completar Andrés: qué hace el procesador ante una consulta vacía, n8n apagado, una respuesta que no cumple el contrato y un estado corrupto.)_
+El estado `error` lo registra solo Python; n8n nunca lo devuelve.
+
+| Situación | Qué hace el sistema hoy | Pendiente |
+|---|---|---|
+| Inbox vacío | Muestra "No se encontraron consultas" y termina sin enviar nada. | — |
+| Consulta vacía | No se envía a n8n. | Registrarla como `error` en el estado. |
+| n8n apagado o sin conexión | `call_n8n` lanza un error; el procesador lo muestra y se detiene. Los resultados anteriores se conservan y el lote se reintenta en la próxima ejecución. | Registrar `error` con el motivo para las consultas del lote. |
+| Respuesta que no cumple el contrato | En n8n, el nodo Code valida el formato de cada respuesta de Gemini y corta si no cumple. En Python, se comprueba el número de lote y que los `id` recibidos sean exactamente los enviados, sin duplicados. Si algo no coincide, el lote no se guarda y el procesamiento se detiene. | — |
+| Estado corrupto | El procesador se detiene al leer el archivo, antes de enviar consultas, y no lo sobrescribe. | Mostrar un mensaje claro en lugar de `JSONDecodeError`. |
 
 ### Alternativas consideradas
 
