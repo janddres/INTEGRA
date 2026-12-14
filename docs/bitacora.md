@@ -187,7 +187,6 @@ Revisión entre pares: cada integrante trabaja en su propia rama y otro integran
 
 ---
 
-<<<<<<< HEAD
 - **Fecha y participantes**: 13/12/2026 - Andrés
 - **Propósito de la sesión**: Revisar y preparar la interfaz web, verificando el funcionamiento de Flask y la configuración del entorno de ejecución.
 - **Cambios realizados y evidencia asociada**:
@@ -200,7 +199,9 @@ Revisión entre pares: cada integrante trabaja en su propia rama y otro integran
 - **Material generado que se corrigió o descartó y motivo**: Se generan 3 objetos para la interfaz web y la capeta contenedores
 - Se descartó la posibilidad de incluir la carpeta venv en el repositorio, debido a que contiene dependencias específicas del entorno local.
 - **Próximos pasos y responsables**: Testing de interfaz en cada usuario y cambio de nombre a INTEGRA.
-=======
+
+---
+
 - **Fecha y participantes**: 14/12/2026 - Nabila
 - **Propósito de la sesión**: Comprobar el funcionamiento de la interfaz web en la versión actualizada del proyecto INTEGRA, recuperar los resultados de las pruebas realizadas, avanzar con la preparación de la presentación final y ensayo de la defensa.
 - **Cambios realizados y evidencia asociada**:
@@ -217,4 +218,3 @@ Revisión entre pares: cada integrante trabaja en su propia rama y otro integran
   - Reunirse con Andrés y Agostina para coordinar el guion, las diapositivas y la demostración del sistema.
   - Practicar la exposición, para tratar de que la presentación no supere los 8\10 minutos establecidos por los profesores.
   - Revisar que el repositorio y la documentación estén actualizados.
->>>>>>> 095dd4e42cdacc7383d5c595b587cfabd976a8eb
