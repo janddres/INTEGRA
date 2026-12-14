@@ -19,7 +19,7 @@ Estados posibles:
 | --- | --- |
 | `resolved` | La documentación permite responder |
 | `needs_review` | Se deriva a una persona: falta información, la consulta es ambigua o está fuera de alcance, o fue bloqueada por el filtro de seguridad |
-| `error` | Fallo técnico registrado por Python; se reintenta en la siguiente ejecución |
+| `error` | Fallo técnico (lo registra Python, nunca n8n); se reintenta en la siguiente ejecución |
 
 Más detalle en el [diseño](docs/diseno.md).
 
@@ -60,8 +60,7 @@ Los comandos son para PowerShell en Windows. En Linux o macOS, usar `python3` en
    ```text
    Copy-Item config.example.json config.json
    ```
-   `config.json` indica la URL del webhook, la carpeta de consultas, el archivo de resultados y el tamaño de cada lote. No contiene claves.
-   [confirmar con Andrés: que `config.example.json` tenga los mismos campos que `config.json` (`results_file` y `batch_size`)]
+   `config.json` indica la URL del webhook, la carpeta de consultas, el archivo de resultados y el tamaño de cada lote. No contiene claves y no se sube al repositorio.
 
 ## Ejecución
 
@@ -70,7 +69,6 @@ Desde la carpeta principal del proyecto:
 ```text
 py src\processor.py
 ```
-[confirmar con Andrés: si processor.py se mueve a la raíz, el comando pasa a ser `py processor.py`]
 
 El procesador envía las consultas en lotes de 10 (`batch_size` en `config.json`) y guarda los resultados en `resultados/resultados_completos.json`. Al ejecutar de nuevo, las consultas ya finalizadas no se vuelven a enviar y las que quedaron en `error` se reintentan.
 
@@ -84,7 +82,7 @@ No usar `docker compose down -v`: borra la cuenta, la credencial y el workflow.
 
 Los casos, resultados esperados, resultados obtenidos y la comparación de la mejora están en [docs/pruebas.md](docs/pruebas.md).
 
-- **Consultas públicas:** ejecutar `py processor.py` con las 12 consultas de `inbox/`.
+- **Consultas públicas:** ejecutar `py src\processor.py` con las 12 consultas de `inbox/`.
 - **Persistencia:** ejecutar el procesador dos veces seguidas; la segunda no debe reenviar las consultas finalizadas.
 - **Fallo de conexión:** detener n8n con `docker compose stop`, ejecutar el procesador, volver a iniciar n8n y ejecutar otra vez.
 - **Estado corrupto:** trabajar sobre una copia del archivo de estado, escribir contenido inválido y ejecutar el procesador.
@@ -107,7 +105,7 @@ Detalle y alternativas en [docs/diseno.md](docs/diseno.md) y [docs/bitacora.md](
 
 - **12 consultas públicas:** 8 resueltas y 4 derivadas a revisión humana, todas de acuerdo con el resultado esperado.
 - **Casos adicionales y propios:** registrados en [docs/pruebas.md](docs/pruebas.md), incluidos los que no coincidieron con lo esperado.
-- **Mejora (filtro de seguridad):** las 4 consultas maliciosas de prueba quedaron bloqueadas sin llegar a Gemini, y las consultas normales se siguieron respondiendo. [confirmar: resultado de volver a correr las 12 públicas con el filtro]
+- **Mejora (filtro de seguridad):** las 4 consultas maliciosas de prueba quedaron bloqueadas sin llegar a Gemini, Al volver a correr las 12 consultas públicas con el filtro activo se obtuvo el mismo resultado (8 resueltas y 4 derivadas): el filtro no bloqueó ninguna consulta normal.
 
 ## Limitaciones conocidas
 
@@ -115,7 +113,10 @@ Detalle y alternativas en [docs/diseno.md](docs/diseno.md) y [docs/bitacora.md](
 - La lista negra del filtro de seguridad es literal: puede bloquear de más (una consulta normal que contenga una palabra de la lista) o de menos (frases de manipulación que no están en la lista).
 - Las consultas bloqueadas por el filtro se clasifican siempre como `fuera_de_alcance`, aunque el tema sea de la institución.
 - La capa gratuita de Gemini tiene límites de uso.
-- [confirmar con Andrés: comportamiento actual ante consulta vacía, n8n apagado y estado corrupto]
+- Manejo de fallos del procesador, pendiente de mejora:
+  - Una consulta vacía no se envía a n8n, pero tampoco se registra como `error` en el estado.
+  - Si n8n está apagado, el procesador informa el error y se detiene sin perder los resultados anteriores, pero no registra `error` para las consultas del lote.
+  - Si el archivo de estado está dañado, el procesador se detiene con `JSONDecodeError` sin sobrescribirlo, en lugar de mostrar un mensaje claro.
 
 ## Documentación
 
