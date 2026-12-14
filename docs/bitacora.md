@@ -187,6 +187,7 @@ Revisión entre pares: cada integrante trabaja en su propia rama y otro integran
 
 ---
 
+<<<<<<< HEAD
 - **Fecha y participantes**: 13/12/2026 - Andrés
 - **Propósito de la sesión**: Revisar y preparar la interfaz web, verificando el funcionamiento de Flask y la configuración del entorno de ejecución.
 - **Cambios realizados y evidencia asociada**:
@@ -199,3 +200,21 @@ Revisión entre pares: cada integrante trabaja en su propia rama y otro integran
 - **Material generado que se corrigió o descartó y motivo**: Se generan 3 objetos para la interfaz web y la capeta contenedores
 - Se descartó la posibilidad de incluir la carpeta venv en el repositorio, debido a que contiene dependencias específicas del entorno local.
 - **Próximos pasos y responsables**: Testing de interfaz en cada usuario y cambio de nombre a INTEGRA.
+=======
+- **Fecha y participantes**: 14/12/2026 - Nabila
+- **Propósito de la sesión**: Comprobar el funcionamiento de la interfaz web en la versión actualizada del proyecto INTEGRA, recuperar los resultados de las pruebas realizadas, avanzar con la preparación de la presentación final y ensayo de la defensa.
+- **Cambios realizados y evidencia asociada**:
+  - Descarga de la versión actualizada del repositorio desde GitHub.
+  - Configuración del entorno local e instalación de las dependencias necesarias para ejecutar la interfaz web.
+  - Verificación de la interfaz web y visualización correcta de las 12 consultas procesadas: 8 con estado `resolved` y 4 con estado `needs_review`.
+  - Incorporación del enlace de la presentación de Canva en el README. Evidencia: commit [54a7dc2](https://github.com/janddres/INTEGRA/commit/54a7dc2d3cf60134e892dcc04174c449621019bf)
+- **Decisiones y motivos**: Se acordó unificar el nombre del proyecto como INTEGRA.
+- **Dificultades y cómo se investigaron**: No hubieron dificultades en esta instancia.
+- **Uso de IA o ayuda externa y cómo se verificó**: Se utilizó IA como apoyo para interpretar los mensajes de error y orientar la recuperación de los resultados. Las indicaciones se verificaron ejecutando los comandos y comprobando que la interfaz cargara correctamente.
+- **Material generado que se corrigió o descartó y motivo**: Se cambió y actualizó el nombre del proyecto y todas las referencias al mismo por el nombre "INTEGRA". Se descartó el nombre anterior "SIGC" por la dificultad al momento de pronunciarlo. Evidencia: commit [1610404](https://github.com/janddres/INTEGRA/commit/16104040d1c033f6374b6a9f496d2460defe6637)
+- **Próximos pasos y responsables**:
+  - Participar en la mentoría virtual de las 18:00 para resolver dudas.
+  - Reunirse con Andrés y Agostina para coordinar el guion, las diapositivas y la demostración del sistema.
+  - Practicar la exposición, para tratar de que la presentación no supere los 8\10 minutos establecidos por los profesores.
+  - Revisar que el repositorio y la documentación estén actualizados.
+>>>>>>> 095dd4e42cdacc7383d5c595b587cfabd976a8eb

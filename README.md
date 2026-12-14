@@ -123,4 +123,4 @@ Detalle y alternativas en [docs/diseno.md](docs/diseno.md) y [docs/bitacora.md](
 - [Diseño](docs/diseno.md)
 - [Bitácora](docs/bitacora.md)
 - [Pruebas](docs/pruebas.md)
-- [Presentación](presentacion/README.md)
+- [Presentación](https://canva.link/z9e3x01zljf9q01)
