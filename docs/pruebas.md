@@ -5,7 +5,7 @@
 - **Versión de n8n:** 2.46.5.
 - **Modelo:** gemini-3.5-flash-lite.
 - **Fecha de ejecución:** 11/12/2026.
-- **Comando utilizado:** `py src\processor.py`
+- **Comando utilizado:** `py processor.py`
 - **Copia de datos:** Se utilizará una copia del conjunto de consultas para realizar las pruebas, evitando modificar los archivos originales.
 - **Procedimiento:** Ejecutar el procesador de Python con las consultas de prueba, verificar las respuestas recibidas desde n8n y comprobar que los resultados se guarden correctamente en el archivo de estado. Repetir la ejecución para comprobar que no se envíen nuevamente las consultas ya resueltas o derivadas a revisión.
 
@@ -108,7 +108,7 @@ Además de las 12 consultas iniciales, se incluyen 12 preguntas adicionales para
 - **Versión de n8n:** 2.46.5.
 - **Modelo:** gemini-3.5-flash-lite.
 - **Fecha de ejecución:** 12/12/2026.
-- **Comando utilizado:** `py src\processor.py`
+- **Comando utilizado:** `py processor.py`
 - **Copia de datos:** Se utilizó una copia del proyecto descargada desde la rama Nabila1, para evitar modificar los archivos originales.
 - **Procedimiento:** Se ejecutó el procesador con los casos propios, se comprobaron las respuestas recibidas desde n8n y se verificó que los resultados quedaran guardados en el archivo resultados/resultados_completos.json. Luego se volvió a ejecutar el procesador para comprobar que no se enviaran nuevamente las consultas ya procesadas.
   
