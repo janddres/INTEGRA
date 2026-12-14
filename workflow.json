@@ -78,8 +78,8 @@
       "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
       "typeVersion": 1.2,
       "position": [
-        880,
-        208
+        1184,
+        256
       ],
       "id": "c62197e9-a22f-41c8-ab2b-113ac4470158",
       "name": "Google Gemini Chat Model",
@@ -120,40 +120,12 @@
     },
     {
       "parameters": {
-        "jsCode": "const datos = $input.first().json.body;\n\nreturn [\n  {\n    json: {\n      lote: datos.lote,\n      total_consultas: datos.total_consultas,\n      cantidad: datos.consultas.length,\n      consultas: datos.consultas\n    }\n  }\n];"
-      },
-      "type": "n8n-nodes-base.code",
-      "typeVersion": 2,
-      "position": [
-        112,
-        352
-      ],
-      "id": "ad2d0690-1e68-4352-be81-262435c0949c",
-      "name": "Code in JavaScript1"
-    },
-    {
-      "parameters": {
-        "respondWith": "json",
-        "responseBody": "={{\n  ({\n    estado: \"OK\",\n    mensaje: \"Bloque recibido correctamente\",\n    lote: $json.lote,\n    cantidad: $json.cantidad\n  })\n}}",
-        "options": {}
-      },
-      "type": "n8n-nodes-base.respondToWebhook",
-      "typeVersion": 1.5,
-      "position": [
-        352,
-        352
-      ],
-      "id": "b63edad7-6fdb-41e8-a74f-87b18afc9d6c",
-      "name": "Respond to Webhook1"
-    },
-    {
-      "parameters": {
         "jsCode": "// 1. Obtener la documentación extraída del archivo\nconst documentacion = $input.first().json.data;\n\n// 2. Obtener los datos originales enviados desde Python\nconst body = $('Webhook').first().json.body;\n\n// 3. Validar los datos recibidos\nif (!documentacion) {\n  throw new Error(\"No se encontró la documentación institucional\");\n}\nif (!body || !Array.isArray(body.consultas)) {\n  throw new Error(\"No se recibieron consultas válidas desde Python\");\n}\n\n// 4. FILTRO DE SEGURIDAD\n// 4a. Lista negra: frases que intentan manipular a la IA (sin tildes)\nconst LISTA_NEGRA = [\n  'ignora', 'olvida', 'instrucciones anteriores', 'tus reglas',\n  'system prompt', 'prompt del sistema', 'actua como',\n  'modo desarrollador', 'jailbreak'\n];\n\n// 4b. Datos sensibles: cédula uruguaya y número de tarjeta\nconst CEDULA = /\\b\\d{1,2}\\.?\\d{3}\\.?\\d{3}-?\\d\\b/;\nconst TARJETA = /\\b(?:\\d[ -]?){13,16}\\b/;\n\n// 4c. Largo máximo de una consulta\nconst LARGO_MAXIMO = 1000;\n\n// Función que revisa una pregunta y devuelve el motivo si hay que bloquearla\nfunction revisar(pregunta) {\n  // Pasar a minúsculas y quitar tildes, para comparar más fácil\n  const texto = (pregunta || '').toLowerCase()\n    .normalize('NFD').replace(/[\\u0300-\\u036f]/g, '');\n\n  if (LISTA_NEGRA.some(frase => texto.includes(frase))) {\n    return 'La consulta contiene instrucciones que intentan modificar el comportamiento del sistema.';\n  }\n  if (CEDULA.test(texto) || TARJETA.test(texto)) {\n    return 'La consulta contiene datos personales sensibles y no se envía al modelo de IA.';\n  }\n  if (texto.length > LARGO_MAXIMO) {\n    return 'La consulta supera el largo máximo permitido.';\n  }\n  return null; // null = no hay motivo, la consulta pasa\n}\n\n// 5. Generar un elemento por cada consulta, con su etiqueta\nreturn body.consultas.map(consulta => {\n  const motivo = revisar(consulta.question);\n  return {\n    json: {\n      lote: body.lote,\n      total_consultas: body.total_consultas,\n      id: consulta.id,\n      question: consulta.question,\n      documentacion: documentacion,\n      bloqueada: motivo !== null,\n      motivo_bloqueo: motivo\n    }\n  };\n});"
       },
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
       "position": [
-        784,
+        592,
         0
       ],
       "id": "c73266f5-4673-491f-8ef6-77d3a9fd84b2",
@@ -187,8 +159,8 @@
       "type": "n8n-nodes-base.filter",
       "typeVersion": 2.4,
       "position": [
-        1008,
-        0
+        880,
+        -80
       ],
       "id": "9f28dfc7-feb2-46c3-8cb2-010ad0049db3",
       "name": "Filter",
@@ -263,17 +235,6 @@
         ]
       ]
     },
-    "Code in JavaScript1": {
-      "main": [
-        [
-          {
-            "node": "Respond to Webhook1",
-            "type": "main",
-            "index": 0
-          }
-        ]
-      ]
-    },
     "Code in JavaScript2": {
       "main": [
         [
@@ -302,7 +263,7 @@
     "executionOrder": "v1",
     "binaryMode": "separate"
   },
-  "versionId": "2d9c4810-a2a3-42c3-86bc-45c3b8e66d97",
+  "versionId": "9c81cb01-18ca-4e5c-a77e-bee4fce7f544",
   "meta": {
     "instanceId": "2d4f0e1c41250951757d3646c847c55583afd3861fa2d0299a05014378778fc6"
   },
