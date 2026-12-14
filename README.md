@@ -12,6 +12,7 @@ Prototipo que lee consultas desde archivos de texto, las responde con la documen
 4. **n8n** (`workflow.json`) lee `knowledge/knowledge_base.md`, separa el lote en consultas, aplica un **filtro de seguridad** y envía las consultas permitidas a **Gemini**.
 5. Gemini clasifica cada consulta y la responde o la deriva usando solo la documentación. n8n controla que cada respuesta cumpla el contrato y devuelve el lote completo.
 6. Python valida las respuestas y las guarda en el archivo de estado.
+7. **Interfaz web** permite acceder a respuestas y estadisticas del sistema desde el navegador. Está desarrollada con Python y Flask, utilizando HTML y CSS para la presentación de la información.
 
 Estados posibles:
 
@@ -28,6 +29,7 @@ Más detalle en el [diseño](docs/diseno.md).
 - Docker Desktop (o Docker con Compose v2).
 - Python 3.11 o posterior.
 - Una clave gratuita de Gemini API, creada en [Google AI Studio](https://aistudio.google.com/apikey).
+- Dependencias de Python especificadas en requirements.txt (Para la interfaz web)
 
 ## Configuración desde una copia limpia
 
@@ -61,6 +63,42 @@ Los comandos son para PowerShell en Windows. En Linux o macOS, usar `python3` en
    Copy-Item config.example.json config.json
    ```
    `config.json` indica la URL del webhook, la carpeta de consultas, el archivo de resultados y el tamaño de cada lote. No contiene claves y no se sube al repositorio.
+
+## Interfaz web
+
+El proyecto incluye una interfaz web desarrollada con Python y Flask, que permite acceder a las funcionalidades disponibles desde el navegador.
+
+Para utilizarla, es necesario configurar previamente el entorno virtual e instalar las dependencias de Python.
+
+Configuración inicial
+
+Desde la carpeta raíz del proyecto, ejecutar los siguientes comandos:
+
+1. Crear el entorno virtual
+   ```text
+   python -m venv venv
+   ```
+2. Activar el entorno virtual
+   ```text
+   venv\Scripts\activate
+   ```
+3. Instalar las dependencias
+   ```text
+   pip install -r requirements.txt
+   ```
+Estos pasos se realizan una sola vez, siempre que el entorno virtual y las dependencias se mantengan instalados.
+
+### Iniciar la interfaz web
+
+Una vez completada la configuración inicial, ejecutar el archivo:
+
+iniciar_web.bat
+
+El archivo activa el entorno virtual, comprueba que Flask esté instalado, abre el navegador y ejecuta la aplicación web.
+
+La interfaz queda disponible en:
+
+http://127.0.0.1:5000/
 
 ## Ejecución
 
