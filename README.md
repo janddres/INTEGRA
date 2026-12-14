@@ -1,4 +1,4 @@
-# SIGC — Sistema de gestión de consultas del Centro Horizonte
+# INTEGRA — Sistema de gestión de consultas del Centro Horizonte
 
 Equipo **Integra**: Nabila Barea, Agostina Ramírez y Andrés Aranda.
 
@@ -35,8 +35,8 @@ Los comandos son para PowerShell en Windows. En Linux o macOS, usar `python3` en
 
 1. **Clonar el repositorio y entrar a la carpeta:**
    ```text
-   git clone https://github.com/janddres/SIGC.git
-   cd SIGC
+   git clone https://github.com/janddres/INTEGRA.git
+   cd INTEGRA
    ```
 
 2. **Levantar n8n:**
