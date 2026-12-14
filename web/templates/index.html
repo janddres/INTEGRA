@@ -1,0 +1,218 @@
+
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>SIGC - Sistema Integral de Gestion de Consultas</title>
+
+    <link
+        rel="stylesheet"
+        href="{{ url_for('static', filename='css/styles.css') }}"
+    >
+</head>
+
+<body>
+
+    <main class="contenedor">
+
+        <header class="encabezado">
+            <h1>SIGC - Sistema Integral de Gestion de Consultas</h1>
+            <p>Panel de resultados del procesamiento de consultas.</p>
+        </header>
+
+        <!-- Estadísticas generales -->
+        <section class="estadisticas">
+
+            <div class="tarjeta">
+                <span>Total de consultas</span>
+                <strong>{{ total }}</strong>
+            </div>
+
+            <div class="tarjeta">
+                <span>Resueltas</span>
+                <strong class="texto-resuelto">{{ resueltos }}</strong>
+            </div>
+
+            <div class="tarjeta">
+                <span>Requieren revisión</span>
+                <strong class="texto-revision">{{ revision }}</strong>
+            </div>
+
+        </section>
+
+        <!-- Búsqueda, filtros y ordenamiento -->
+        <section class="panel-filtros">
+
+            <h2>Buscar y filtrar consultas</h2>
+
+            <form method="GET" action="{{ url_for('inicio') }}">
+
+                <div class="controles">
+
+                    <div class="campo busqueda">
+                        <label for="busqueda">Buscar</label>
+                        # Búsqueda por texto libre  
+                        <input
+                            type="text"
+                            id="busqueda"
+                            name="busqueda"
+                            placeholder="ID, pregunta, categoría o respuesta..."
+                            value="{{ busqueda }}"
+                        >
+                    </div>
+                    # Filtro por estado de la consulta     
+                    <div class="campo">
+                        <label for="estado">Estado</label>
+
+                        <select id="estado" name="estado">
+
+                            <option value="todos"
+                                {% if estado == "todos" %}selected{% endif %}>
+                                Todas las consultas
+                            </option>
+
+                            <option value="needs_review"
+                                {% if estado == "needs_review" %}selected{% endif %}>
+                                Requieren revisión
+                            </option>
+
+                            <option value="resolved"
+                                {% if estado == "resolved" %}selected{% endif %}>
+                                Resueltas
+                            </option>
+
+                        </select>
+                    </div>
+                    # Orden por categoría de la consulta    
+                    <div class="campo">
+                        <label for="orden">Ordenar por</label>
+
+                        <select id="orden" name="orden">
+
+                            <option value="revision"
+                                {% if orden == "revision" %}selected{% endif %}>
+                                Revisión primero
+                            </option>
+
+                            <option value="id"
+                                {% if orden == "id" %}selected{% endif %}>
+                                Identificador
+                            </option>
+
+                            <option value="category"
+                                {% if orden == "category" %}selected{% endif %}>
+                                Categoría
+                            </option>
+
+                        </select>
+                    </div>
+
+                    <div class="acciones">
+                        <button type="submit">Aplicar filtros</button>
+
+                        <a href="{{ url_for('inicio') }}" class="boton-limpiar">
+                            Limpiar
+                        </a>
+                    </div>
+
+                </div>
+
+            </form>
+
+        </section>
+
+        <!-- Tabla de resultados -->
+        <section class="seccion-resultados">
+
+            <h2>Resultados</h2>
+
+            <p class="cantidad-resultados">
+                Se muestran {{ resultados | length }} resultados.
+            </p>
+            #Grilla de resultados    
+            <div class="contenedor-tabla">
+
+                <table>
+
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Consulta original</th>
+                            <th>Categoría</th>
+                            <th>Estado</th>
+                            <th>Respuesta / Motivo</th>
+                            <th>Fuentes</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+
+                        {% for r in resultados %}
+
+                        <tr>
+
+                            <td>{{ r.get("id", "") }}</td>
+
+                            <td>
+                                {{ consultas.get(r.get("id", ""), "") }}
+                            </td>
+
+                            <td>{{ r.get("category", "") }}</td>
+
+                            <td>
+                                {% if r.get("status") == "resolved" %}
+                                    <span class="estado-resuelto">
+                                        Resuelta
+                                    </span>
+                                {% else %}
+                                    <span class="estado-revision">
+                                        Requiere revisión
+                                    </span>
+                                {% endif %}
+                            </td>
+
+                            <td class="respuesta">
+
+                                {% if r.get("status") == "resolved" %}
+                                    {{ r.get("answer") or "" }}
+                                {% else %}
+                                    {{ r.get("reason") or "" }}
+                                {% endif %}
+
+                            </td>
+
+                            <td>
+                                {{ r.get("sources", []) | join(", ") }}
+                            </td>
+
+                        </tr>
+
+                        {% else %}
+
+                        <tr>
+                            <td colspan="6" class="sin-resultados">
+                                No se encontraron consultas con los criterios seleccionados.
+                            </td>
+                        </tr>
+
+                        {% endfor %}
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+        <footer>
+            SIGC - Sistema Integral de Gestion de Consultas - By Andrés, Agostina y Nabila 
+        </footer>
+
+    </main>
+
+</body>
+</html>
