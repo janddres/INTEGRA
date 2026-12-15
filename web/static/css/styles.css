@@ -260,3 +260,20 @@ footer {
         text-align: center;
     }
 }
+
+
+/* Estado de error */
+.texto-error {
+    color: #b42318;
+}
+
+.estado-error {
+    display: inline-block;
+    padding: 5px 9px;
+    border-radius: 4px;
+    font-size: 13px;
+    font-weight: bold;
+    white-space: nowrap;
+    background: #fee2e2;
+    color: #b42318;
+}

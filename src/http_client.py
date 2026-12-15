@@ -7,6 +7,23 @@ import json
 from http.client import HTTPException
 from urllib import error, request
 
+CATEGORIAS_VALIDAS = (
+    "institucion",
+    "cursos",
+    "inscripciones",
+    "horarios",
+    "calendario",
+    "certificaciones",
+    "fuera_de_alcance"
+)
+
+FUENTES_VALIDAS = (
+    "institucion",
+    "cursos",
+    "inscripciones",
+    "calendario",
+    "certificaciones"
+)
 
 class WebhookError(Exception):
     """Fallo técnico del Webhook o respuesta que no contiene un objeto JSON."""
@@ -90,12 +107,84 @@ def call_n8n(webhook_url, datos, timeout=120):
 
     # Comprueba que cada resultado tenga un ID y un estado válido
     for r in resultados:
-        if not r.get("id"):
-            raise ValueError("Un resultado no tiene identificador.")
+
+        if not isinstance(r.get("id"), str) or not r["id"].strip():
+            raise ValueError("El identificador debe ser un texto no vacío.")
+
+        if not isinstance(r.get("category"), str):
+            raise ValueError(
+                f"La categoría de la consulta {r.get('id')} debe ser texto."
+            )
 
         if r.get("status") not in ("resolved", "needs_review"):
             raise ValueError(
                 f"Estado no válido para la consulta {r.get('id')}."
             )
+
+        if r.get("category") not in CATEGORIAS_VALIDAS:
+            raise ValueError(
+                f"Categoría no válida para la consulta {r.get('id')}."
+            )
+
+        if r.get("status") == "resolved":
+            if not isinstance(r.get("answer"), str) or not r["answer"].strip():
+                raise ValueError(
+                    f"La respuesta de la consulta {r.get('id')} debe ser texto no vacío."
+                )
+
+        elif r.get("status") == "needs_review":
+            if "answer" not in r or r["answer"] is not None:
+                raise ValueError(
+                    f"La respuesta de la consulta {r.get('id')} debe ser null cuando requiere revisión."
+                )
+
+        # Comprueba que reason sea coherente con el estado
+        if r.get("status") == "resolved":
+            if "reason" not in r or r["reason"] is not None:
+                raise ValueError(
+                    f"El motivo de la consulta {r.get('id')} debe ser null cuando está resuelta."
+                )
+
+        elif r.get("status") == "needs_review":
+            if not isinstance(r.get("reason"), str) or not r["reason"].strip():
+                raise ValueError(
+                    f"El motivo de la consulta {r.get('id')} debe ser texto no vacío cuando requiere revisión."
+                )
+
+        # Comprueba que sources sea una lista de textos
+        if not isinstance(r.get("sources"), list):
+            raise ValueError(
+                f"Las fuentes de la consulta {r.get('id')} deben ser una lista."
+            )
+
+        if not all(isinstance(source, str) for source in r["sources"]):
+            raise ValueError(
+                f"Las fuentes de la consulta {r.get('id')} deben contener únicamente textos."
+            )
+
+        # Comprueba que sources no contenga identificadores duplicados
+        if len(r["sources"]) != len(set(r["sources"])):
+            raise ValueError(
+                f"Las fuentes de la consulta {r.get('id')} contienen duplicados."
+            )
+
+        # Comprueba que todas las fuentes pertenezcan a las secciones válidas
+        if any(not source.strip() or source not in FUENTES_VALIDAS for source in r["sources"]):
+            raise ValueError(
+                f"Las fuentes de la consulta {r.get('id')} contienen identificadores no válidos."
+        )
+
+    # Comprueba que los identificadores recibidos coincidan con los enviados
+    ids_enviados = {consulta["id"] for consulta in datos["consultas"]}
+    ids_recibidos = {r["id"] for r in resultados}
+
+    # Comprueba que no haya identificadores duplicados
+    if len(ids_recibidos) != len(resultados):
+        raise ValueError("n8n devolvió identificadores duplicados.")
+
+    if ids_recibidos != ids_enviados:
+        raise ValueError(
+            "Los identificadores recibidos no coinciden con los enviados."
+        )
 
     return resultado

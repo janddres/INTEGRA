@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="es">
 
@@ -41,6 +40,11 @@
                 <strong class="texto-revision">{{ revision }}</strong>
             </div>
 
+            <div class="tarjeta">
+                <span>Con error</span>
+                <strong class="texto-error">{{ errores }}</strong>
+            </div>
+
         </section>
 
         <!-- Búsqueda, filtros y ordenamiento -->
@@ -54,7 +58,7 @@
 
                     <div class="campo busqueda">
                         <label for="busqueda">Buscar</label>
-                        # Búsqueda por texto libre  
+                        # Búsqueda por texto libre
                         <input
                             type="text"
                             id="busqueda"
@@ -63,7 +67,8 @@
                             value="{{ busqueda }}"
                         >
                     </div>
-                    # Filtro por estado de la consulta     
+
+                    # Filtro por estado de la consulta
                     <div class="campo">
                         <label for="estado">Estado</label>
 
@@ -84,9 +89,15 @@
                                 Resueltas
                             </option>
 
+                            <option value="error"
+                                {% if estado == "error" %}selected{% endif %}>
+                                Con error
+                            </option>
+
                         </select>
                     </div>
-                    # Orden por categoría de la consulta    
+
+                    # Orden por categoría de la consulta
                     <div class="campo">
                         <label for="orden">Ordenar por</label>
 
@@ -94,7 +105,7 @@
 
                             <option value="revision"
                                 {% if orden == "revision" %}selected{% endif %}>
-                                Revisión primero
+                                Revisión y errores primero
                             </option>
 
                             <option value="id"
@@ -132,7 +143,7 @@
             <p class="cantidad-resultados">
                 Se muestran {{ resultados | length }} resultados.
             </p>
-            #Grilla de resultados    
+            #Grilla de resultados
             <div class="contenedor-tabla">
 
                 <table>
@@ -167,19 +178,27 @@
                                     <span class="estado-resuelto">
                                         Resuelta
                                     </span>
-                                {% else %}
+                                {% elif r.get("status") == "needs_review" %}
                                     <span class="estado-revision">
                                         Requiere revisión
+                                    </span>
+                                {% elif r.get("status") == "error" %}
+                                    <span class="estado-error">
+                                        Error
+                                    </span>
+                                {% else %}
+                                    <span>
+                                        Estado desconocido
                                     </span>
                                 {% endif %}
                             </td>
 
                             <td class="respuesta">
 
-                                {% if r.get("status") == "resolved" %}
-                                    {{ r.get("answer") or "" }}
-                                {% else %}
+                                {% if r.get("status") == "needs_review" %}
                                     {{ r.get("reason") or "" }}
+                                {% else %}
+                                    {{ r.get("answer") or "" }}
                                 {% endif %}
 
                             </td>
@@ -209,7 +228,7 @@
         </section>
 
         <footer>
-            INTEGRA - Sistema Integral de Gestion de Consultas - By Andrés, Agostina y Nabila 
+            INTEGRA - Sistema Integral de Gestion de Consultas - By Andrés, Agostina y Nabila
         </footer>
 
     </main>
