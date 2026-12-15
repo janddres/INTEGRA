@@ -88,18 +88,6 @@ Desde la carpeta raíz del proyecto, ejecutar los siguientes comandos:
    ```
 Estos pasos se realizan una sola vez, siempre que el entorno virtual y las dependencias se mantengan instalados.
 
-### Iniciar la interfaz web
-
-Una vez completada la configuración inicial, ejecutar el archivo:
-
-iniciar_web.bat
-
-El archivo activa el entorno virtual, comprueba que Flask esté instalado, abre el navegador y ejecuta la aplicación web.
-
-La interfaz queda disponible en:
-
-http://127.0.0.1:5000/
-
 ## Ejecución
 
 Desde la carpeta principal del proyecto:
@@ -109,6 +97,16 @@ py src\processor.py
 ```
 
 El procesador envía las consultas en lotes de 10 (`batch_size` en `config.json`) y guarda los resultados en `resultados/resultados_completos.json`. Al ejecutar de nuevo, las consultas ya finalizadas no se vuelven a enviar y las que quedaron en `error` se reintentan.
+
+Para iniciar la interfaz web, ejecutar el archivo:
+ ```text
+iniciar_web.bat
+ ```
+El archivo activa el entorno virtual, comprueba que Flask esté instalado, abre el navegador y ejecuta la aplicación web.
+
+La interfaz queda disponible en:
+
+http://127.0.0.1:5000/
 
 Para detener n8n sin perder datos:
 ```text
