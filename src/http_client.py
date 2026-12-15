@@ -1,7 +1,7 @@
 
 #!/usr/bin/env python3
 
-"""Funciones para la comunicación con n8n."""
+"""Funciones para la comunicación con n8n. """
 
 import json
 from http.client import HTTPException

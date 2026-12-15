@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 
-"""Este objeto se utilizará para leer las consulstas desde archivos txt"""
+"""Este objeto se utilizará para leer las consulstas desde archivos txt """
 
 # Importamos Path para trabajar con rutas de archivos y carpetas.
 # https://docs.python.org/3/library/pathlib.html
