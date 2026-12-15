@@ -33,10 +33,6 @@ def read_queries(folder_path):
     for file in files:
         content = file.read_text(encoding="utf-8").strip()
 
-        # Ignorar archivos vacíos
-        if not content:
-            continue
-
         queries.append({
             "id": file.stem,
             "question": content

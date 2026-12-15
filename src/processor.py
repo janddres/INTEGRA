@@ -53,10 +53,61 @@ def main():
 
     # Carga los resultados anteriores si el archivo existe
     if ARCHIVO_RESULTADOS.exists():
-        with open(ARCHIVO_RESULTADOS, "r", encoding="utf-8") as f:
-            datos_anteriores = json.load(f)
+        try:
+            with open(ARCHIVO_RESULTADOS, "r", encoding="utf-8") as f:
+                datos_anteriores = json.load(f)
 
-        resultados_anteriores = datos_anteriores.get("resultados", [])
+            # Comprueba que el contenido principal sea un diccionario
+            if not isinstance(datos_anteriores, dict):
+                raise ValueError("La estructura principal del archivo debe ser un objeto JSON.")
+
+            # Comprueba que exista el campo resultados
+            resultados_anteriores = datos_anteriores.get("resultados")
+
+            # Acepta tanto el formato anterior (lista) como el nuevo (diccionario)
+            if isinstance(resultados_anteriores, dict):
+
+                # Comprueba que cada resultado tenga un ID válido y coincida con su clave
+                for id_consulta, r in resultados_anteriores.items():
+                    if (
+                        not isinstance(r, dict)
+                        or not isinstance(r.get("id"), str)
+                        or not r["id"].strip()
+                        or id_consulta != r["id"]
+                    ):
+                        raise ValueError("Uno o más resultados tienen un identificador inválido o no coincidente.")
+
+                # Convierte los valores en una lista para mantener la compatibilidad con el procesamiento actual
+                resultados_anteriores = list(resultados_anteriores.values())
+
+            elif isinstance(resultados_anteriores, list):
+
+                # Comprueba que cada resultado tenga un ID válido
+                ids_anteriores = []
+
+                for r in resultados_anteriores:
+                    if (
+                        not isinstance(r, dict)
+                        or not isinstance(r.get("id"), str)
+                        or not r["id"].strip()
+                    ):
+                        raise ValueError("Uno o más resultados tienen un identificador inválido.")
+
+                    ids_anteriores.append(r["id"])
+
+                # Comprueba que no existan identificadores duplicados
+                if len(ids_anteriores) != len(set(ids_anteriores)):
+                    raise ValueError("El archivo contiene identificadores duplicados.")
+
+            else:
+                raise ValueError("El campo 'resultados' no existe o no es una lista o diccionario.")
+
+        except (OSError, UnicodeError, ValueError) as error:
+            print(f"ERROR: No se pudo cargar el archivo de resultados: {error}")
+            print("El archivo original se conserva sin modificaciones.")
+            print("Corrija o recupere el archivo antes de ejecutar nuevamente.")
+            return
+
     else:
         resultados_anteriores = []
 
@@ -64,14 +115,55 @@ def main():
     resultados_por_id = {
         r["id"]: r
         for r in resultados_anteriores
-        if isinstance(r, dict) and "id" in r
     }
+
+    # Rehabilita las consultas que anteriormente estaban vacías y ahora tienen contenido
+    for q in queries:
+        if (
+            q["question"].strip()
+            and q["id"] in resultados_por_id
+            and resultados_por_id[q["id"]].get("status") == "error"
+            and resultados_por_id[q["id"]].get("answer") == "La consulta está vacía."
+        ):
+            del resultados_por_id[q["id"]]
+
+    # Identifica las consultas vacías
+    consultas_vacias = [
+        q for q in queries
+        if not q["question"].strip()
+    ]
+
+    # Registra las consultas vacías nuevas con estado de error
+    errores_nuevos = 0
+
+    for q in consultas_vacias:
+        if q["id"] not in resultados_por_id:
+            resultados_por_id[q["id"]] = {
+                "id": q["id"],
+                "status": "error",
+                "answer": "La consulta está vacía."
+            }
+            errores_nuevos += 1
+
+    # Guarda los resultados, incluyendo las consultas vacías
+    datos_completos = {
+        "total_consultas": total_queries,
+        "cantidad_procesada": len(resultados_por_id),
+        "resultados": resultados_por_id
+    }
+
+    # Guarda los resultados actuales, incluyendo las consultas vacías registradas con estado de error
+    guardar_json(datos_completos, ARCHIVO_RESULTADOS)
 
     # Identifica las consultas que ya tienen un estado válido
     ids_procesados = {
         id_consulta
         for id_consulta, resultado in resultados_por_id.items()
         if resultado.get("status") in ("resolved", "needs_review")
+        or (
+            resultado.get("status") == "error"
+            and resultado.get("answer") == "La consulta está vacía."
+        )
     }
 
     # Filtra las consultas que todavía no tienen un resultado válido
@@ -79,6 +171,10 @@ def main():
         q for q in queries
         if q["id"] not in ids_procesados
     ]
+
+    # Muestra el resumen de las consultas vacías
+    if errores_nuevos > 0:
+        print(f"Nuevas consultas registradas con error: {errores_nuevos}")
 
     if not consultas_pendientes:
         print("Todas las consultas ya fueron procesadas.")
@@ -139,7 +235,7 @@ def main():
             datos_completos = {
                 "total_consultas": total_queries,
                 "cantidad_procesada": len(resultados_por_id),
-                "resultados": list(resultados_por_id.values())
+                "resultados": resultados_por_id
             }
 
             guardar_json(datos_completos, ARCHIVO_RESULTADOS)
@@ -165,8 +261,27 @@ def main():
         except Exception as error:
 
             print(f"Error en el bloque {lote}: {error}")
+
+            # Registra el error individualmente para cada consulta del bloque
+            for q in bloque:
+                resultados_por_id[q["id"]] = {
+                    "id": q["id"],
+                    "status": "error",
+                    "answer": f"Error al procesar la consulta: {error}"
+                }
+
+            # Guarda los resultados, incluyendo los errores del bloque
+            datos_completos = {
+                "total_consultas": total_queries,
+                "cantidad_procesada": len(resultados_por_id),
+                "resultados": resultados_por_id
+            }
+
+            guardar_json(datos_completos, ARCHIVO_RESULTADOS)
+
+            print("Se registraron los errores del bloque.")
             print("Se interrumpe el procesamiento.")
-            return
+            return           
 
     print("\n--- PROCESAMIENTO FINALIZADO ---")
     print(f"Total de consultas leídas: {total_queries}")

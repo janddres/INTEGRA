@@ -1,4 +1,3 @@
-
 #!/usr/bin/env python3
 
 """Aplicación web para visualizar los resultados del proyecto SIGC."""
@@ -52,6 +51,12 @@ def inicio():
         # Recuperamos todos los resultados originales.
         todos_resultados = datos.get("resultados", [])
 
+        # Adaptamos los resultados al formato de lista utilizado por la interfaz.
+        if isinstance(todos_resultados, dict):
+            todos_resultados = list(todos_resultados.values())
+        elif not isinstance(todos_resultados, list):
+            raise ValueError("El campo 'resultados' no contiene una lista ni un diccionario.")
+
         # Recuperamos el texto original de cada consulta.
         consultas = {
             r.get("id", ""): obtener_consulta(r.get("id", ""))
@@ -71,6 +76,11 @@ def inicio():
             if r.get("status") == "needs_review"
         )
 
+        errores = sum(
+            1 for r in todos_resultados
+            if r.get("status") == "error"
+        )
+
         # Recuperacion los filtros seleccionados por el usuario.
         busqueda = request.args.get("busqueda", "").strip()
         estado = request.args.get("estado", "todos")
@@ -80,7 +90,7 @@ def inicio():
         resultados = list(todos_resultados)
 
         # Se filtran los resultados según el estado seleccionado.
-        if estado in ("resolved", "needs_review"):
+        if estado in ("resolved", "needs_review", "error"):
             resultados = [
                 r for r in resultados
                 if r.get("status") == estado
@@ -94,7 +104,7 @@ def inicio():
                 r for r in resultados
                 if termino in r.get("id", "").casefold()
                 or termino in consultas.get(r.get("id", ""), "").casefold()
-                or termino in r.get("category", "").casefold()
+                or termino in (r.get("category") or "").casefold()
                 or termino in (r.get("answer") or "").casefold()
                 or termino in (r.get("reason") or "").casefold()
             ]
@@ -103,7 +113,9 @@ def inicio():
         if orden == "revision":
             resultados.sort(
                 key=lambda r: (
-                    0 if r.get("status") == "needs_review" else 1,
+                    0 if r.get("status") == "needs_review"
+                    else 1 if r.get("status") == "error"
+                    else 2,
                     r.get("id", "")
                 )
             )
@@ -128,6 +140,7 @@ def inicio():
             total=total,
             resueltos=resueltos,
             revision=revision,
+            errores=errores,
             busqueda=busqueda,
             estado=estado,
             orden=orden
@@ -140,12 +153,12 @@ def inicio():
             mensaje="Aún no se han procesado consultas. Cuando se ejecute el procesamiento, los resultados aparecerán aquí."
         )
 
-    except json.JSONDecodeError:
+    except (json.JSONDecodeError, ValueError):
         return render_template(
             "error.html",
             titulo="No se pudieron cargar los resultados",
             mensaje="El archivo de resultados presenta un problema de formato. Contactá al administrador del sistema."
-        ),500
+        ), 500
 
 
 # Punto de entrada de la aplicación.
