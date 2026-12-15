@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 
-"""main del proyecto """
+"""main del proyecto"""
 
 import json
 from pathlib import Path

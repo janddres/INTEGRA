@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# comentario
+
 """Aplicación web para visualizar los resultados del proyecto SIGC."""
 
 import json
