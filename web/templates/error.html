@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+
+<html lang="es"> <head>     <meta charset="UTF-8">     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+
+<title>INTEGRA - Información</title>
+
+<link
+    rel="stylesheet"
+    href="{{ url_for('static', filename='css/styles.css') }}"
+>
+
+
+</head>
+
+<body>
+
+<main class="contenedor">
+
+    <header class="encabezado">
+        <h1>INTEGRA - Sistema Integral de Gestión de Consultas</h1>
+        <p>Panel de resultados del procesamiento de consultas.</p>
+    </header>
+
+    <section class="seccion-resultados">
+        <h2>{{ titulo }}</h2>
+        <p>{{ mensaje }}</p>
+    </section>
+
+</main>
+
+
+</body> </html>

@@ -12,7 +12,7 @@ from http_client import call_n8n
 CARPETA_PROYECTO = Path(__file__).resolve().parent.parent
 
 # Carga la configuración del proyecto, config.json
-with open(CARPETA_PROYECTO / "config.json", "r", encoding="utf-8") as f:
+with open(CARPETA_PROYECTO / "config.example.json", "r", encoding="utf-8") as f:
     config = json.load(f)
 
 CARPETA_CONSULTAS = CARPETA_PROYECTO / config["inbox_dir"]

@@ -133,14 +133,19 @@ def inicio():
             orden=orden
         )
 
-    except FileNotFoundError as error:
-        return f"<h1>Error al cargar los resultados</h1><p>{error}</p>", 500
-
-    except json.JSONDecodeError as error:
-        return (
-            f"<h1>Error en el formato JSON</h1><p>{error}</p>",
-            500
+    except FileNotFoundError:
+        return render_template(
+            "error.html",
+            titulo="Todavía no hay resultados disponibles",
+            mensaje="Aún no se han procesado consultas. Cuando se ejecute el procesamiento, los resultados aparecerán aquí."
         )
+
+    except json.JSONDecodeError:
+        return render_template(
+            "error.html",
+            titulo="No se pudieron cargar los resultados",
+            mensaje="El archivo de resultados presenta un problema de formato. Contactá al administrador del sistema."
+        ),500
 
 
 # Punto de entrada de la aplicación.

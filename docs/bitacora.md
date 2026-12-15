@@ -218,3 +218,36 @@ Revisión entre pares: cada integrante trabaja en su propia rama y otro integran
   - Reunirse con Andrés y Agostina para coordinar el guion, las diapositivas y la demostración del sistema.
   - Practicar la exposición, para tratar de que la presentación no supere los 8\10 minutos establecidos por los profesores.
   - Revisar que el repositorio y la documentación estén actualizados.
+
+---
+
+- **Fecha y participantes**: 14/12/2026 - Andrés
+- **Propósito de la sesión**: Documentar la incorporación de la interfaz web al proyecto y facilitar su configuración y ejecución en los equipos de los integrantes.
+- **Cambios realizados y evidencia asociada**:
+    - Se incorporó una sección específica sobre la interfaz web en el README.
+    - Se documentó la configuración inicial del entorno virtual de Python.
+    - Se agregaron los comandos para crear y activar el entorno virtual e instalar las dependencias desde requirements.txt
+    - Se documentó la ejecución de la interfaz mediante el archivo iniciar_web.bat
+    - Se indicó la dirección local desde la cual se accede a la aplicación web.
+- **Decisiones y motivos**: Se decidió separar las instrucciones de configuración inicial de las instrucciones de ejecución habitual. De esta manera, cada integrante debe configurar su entorno una sola vez y luego puede iniciar la interfaz mediante el archivo BAT.
+- **Dificultades y cómo se investigaron**: Se revisó cómo documentar correctamente las dependencias y los pasos necesarios para ejecutar la aplicación en un equipo diferente al de desarrollo.
+- **Uso de IA o ayuda externa y cómo se verificó**: Se utilizó IA para incorporar y organizar el nuevo material con el existente.
+- **Material generado que se corrigió o descartó y motivo**: Se utilizó IA para organizar y redactar las instrucciones de configuración y ejecución. Se verificaron los comandos y el funcionamiento del archivo BAT en el entorno local.
+- **Próximos pasos y responsables**: Verificar con los demas integrantes el estado del README
+
+---
+
+- **Fecha y participantes**: 14/12/2026 - Andrés
+- **Propósito de la sesión**: Mejorar la presentación de los mensajes de la interfaz web cuando no es posible cargar los resultados del procesamiento.
+- **Cambios realizados y evidencia asociada**:
+    - Se modificó el manejo de la excepción FileNotFoundError en app.py para contemplar la ausencia del archivo resultados_completos.json.
+    - Se creó la plantilla error.html para centralizar la presentación de mensajes informativos.
+    - Se configuró un mensaje para indicar que todavía no hay resultados disponibles cuando el archivo JSON no existe.
+    - Se configuró otro mensaje para informar cuando el archivo JSON presenta un formato incorrecto (JSONDecodeError).
+- **Decisiones y motivos**: Se decidió utilizar una única plantilla error.html para ambas situaciones, diferenciando los mensajes según el tipo de excepción. El objetivo es ofrecer una visualización más amigable, evitar mostrar rutas internas del equipo y separar los mensajes informativos de la presentación habitual de resultados.
+- **Dificultades y cómo se investigaron**: Se identificó que, cuando no existía el archivo de resultados, la aplicación mostraba un mensaje técnico con la ruta local del archivo. Se revisó el manejo de excepciones en Flask y la comunicación entre app.py y las plantillas HTML
+- **Uso de IA o ayuda externa y cómo se verificó**: Se utilizó IA para analizar el manejo de excepciones, proponer una plantilla común y mejorar los mensajes presentados al usuario. Se verificaron los cambios mediante pruebas de la interfaz web.
+- **Material generado que se corrigió o descartó y motivo**: 
+- Se creó error.html como plantilla común para los mensajes informativos.
+- Se descartó mostrar directamente los detalles técnicos de las excepciones al usuario.
+- **Próximos pasos y responsables**: Completar las pruebas de los escenarios de archivo inexistente, archivo válido y archivo JSON con formato incorrecto
